@@ -1,9 +1,11 @@
-import Link from "next/link";
-import { useLocale } from "next-intl";
-import { CurrencyPrice } from "@/components/CurrencyPrice";
+'use client";';
+
+import Link from 'next/link';
+import { useLocale } from 'next-intl';
+import { CurrencyPrice } from '@/components/CurrencyPrice';
 
 type Product = {
-  slug: string;
+  id: string;
   name: string;
   price: number;
   image: string;
@@ -14,11 +16,11 @@ export default function ProductCard({ product }: { product: Product }) {
 
   return (
     <Link
-      href={`/${locale}/product/${product.slug}`}
+      href={`/${locale}/product/${product.id}`}
       className="border rounded-xl p-4 hover:shadow-lg transition"
     >
       <img
-        src={product.image}
+        src={product.imageSet[0]}
         alt={product.name}
         className="w-full h-48 object-cover mb-4 rounded"
       />

@@ -1,4 +1,4 @@
-import type { Currency } from "@/lib/format";
+import type { Currency } from '@/lib/format';
 
 type Props = {
   currency: Currency;
@@ -10,7 +10,7 @@ export default function CurrencySelector({ currency, onChange }: Props) {
     <select
       value={currency}
       onChange={(e) => onChange(e.target.value as Currency)}
-      className="border p-2 rounded mb-4"
+      className="p-2"
     >
       <option value="USD">USD</option>
       <option value="EUR">EUR</option>

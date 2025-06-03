@@ -1,11 +1,11 @@
-"use client";
+'use client';
 
-import { usePathname, useRouter } from "next/navigation";
-import { useLocale } from "next-intl";
+import { usePathname, useRouter } from 'next/navigation';
+import { useLocale } from 'next-intl';
 
 const languages = [
-  { code: "en", label: "English" },
-  { code: "pl", label: "Polish" },
+  { code: 'en', label: 'English' },
+  { code: 'pl', label: 'Polish' },
 ];
 
 export default function LanguageSelect() {
@@ -16,19 +16,15 @@ export default function LanguageSelect() {
   const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const nextLocale = e.target.value;
 
-    const segments = pathname.split("/");
+    const segments = pathname.split('/');
     segments[1] = nextLocale;
-    const newPath = segments.join("/");
+    const newPath = segments.join('/');
 
     router.replace(newPath);
   };
 
   return (
-    <select
-      value={locale}
-      onChange={handleChange}
-      className="border p-2 rounded"
-    >
+    <select value={locale} onChange={handleChange} className="p-2">
       {languages.map((lang) => (
         <option key={lang.code} value={lang.code}>
           {lang.label}
