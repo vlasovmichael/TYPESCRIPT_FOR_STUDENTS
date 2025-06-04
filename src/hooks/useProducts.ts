@@ -9,19 +9,20 @@ export const useProducts = () => {
   const [error, setError] = useState<null | Error>(null);
 
   useEffect(() => {
-    getProducts()
-      .then((data) => {
+    const fetchProducts = async () => {
+      try {
+        const data = await getProducts();
         setProducts(data.products);
         setError(null);
-      })
-      .catch((err) => {
+      } catch (err) {
         console.error('Failed to fetch products:', err);
-        setError(err);
+        setError(err instanceof Error ? err : new Error('Unknown error'));
         setProducts([]);
-      })
-      .finally(() => {
+      } finally {
         setLoading(false);
-      });
+      }
+    };
+    fetchProducts();
   }, []);
 
   return { products, loading, error };

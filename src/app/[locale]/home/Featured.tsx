@@ -1,30 +1,35 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
+
 import { useProducts } from '@/hooks/useProducts';
+
 import { filterProductsByCategory } from '@/lib/filterProductsByCategory';
-import { SliderWithPagination } from '@/components/SliderWithPagination/SliderWithPagination';
+import { SliderWithPagination } from '@/components/Slider/Slider';
 
-export default function Hero() {
+const AMOUNT_OF_SLIDES = 16;
+
+export const Hero = () => {
   const { products, loading } = useProducts();
+  const t = useTranslations();
 
-  const categories = ['Laptops'];
+  const categories = ['Laptops', 'Smartphones', 'Tablets', 'Audio Equipment'];
 
   const featuredProducts = filterProductsByCategory(products, categories);
-  const productsToRender = featuredProducts.slice(0, 12);
+  const productsToRender = featuredProducts.slice(0, AMOUNT_OF_SLIDES);
 
   return (
     <section className="p-8">
+      <h2 className="text-center mb-8">{t('featuredProducts')}</h2>
+
       <SliderWithPagination
         items={productsToRender}
         loading={loading}
         slidesPerView={4}
-        // variant="single"
-        options={{
-          category: true,
-          price: true,
-          code: true,
-        }}
+        variant="default"
       />
     </section>
   );
-}
+};
+
+export default Hero;
