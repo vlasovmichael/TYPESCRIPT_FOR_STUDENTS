@@ -7,7 +7,9 @@ import { useTranslations } from 'next-intl';
 
 import SearchIcon from '@/components/icons/SearchIcon';
 
-// import '@/styles/search.scss';
+import '@/styles/Button/index.scss';
+import styles from './Search.module.scss';
+import classNames from 'classnames';
 
 export default function Search() {
   const [input, setInput] = useState('');
@@ -20,16 +22,19 @@ export default function Search() {
   };
 
   return (
-    <form className="search" onSubmit={handleSubmit}>
+    <form className={styles.Search} onSubmit={handleSubmit}>
       <input
         type="text"
-        className="search__input"
+        className={styles.Search__input}
         placeholder={t('searchPlaceholder')}
         value={input}
         onChange={(e) => setInput(e.target.value)}
       />
-      <button type="submit" className="search__button">
-        <SearchIcon />
+      <button
+        type="submit"
+        className={classNames(styles.Search__button, 'btn')}
+      >
+        <SearchIcon className={styles.Search__icon} />
       </button>
     </form>
   );

@@ -8,9 +8,10 @@ export const SliderWithPagination = ({
   loading,
   slidesPerView = 1,
   variant,
+  useSlider = true,
 }: SliderWithPaginationProps) => {
   return (
-    <div className="w-full max-w-2xl mx-auto">
+    <>
       {loading ? (
         <Skeleton skeletonCount={slidesPerView} />
       ) : (
@@ -19,8 +20,9 @@ export const SliderWithPagination = ({
           loading={loading}
           slidesPerView={slidesPerView}
           variant={variant}
+          useSlider={useSlider}
         />
       )}
-    </div>
+    </>
   );
 };

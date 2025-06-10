@@ -20,7 +20,9 @@ export const Hero = () => {
 
   return (
     <section className="p-8">
-      <h2 className="text-center mb-8">{t('featuredProducts')}</h2>
+      <h2 className="text-h2 text-grey-3 font-bold text-center mb-8">
+        {t('featuredProducts')}
+      </h2>
 
       <SliderWithPagination
         items={productsToRender}

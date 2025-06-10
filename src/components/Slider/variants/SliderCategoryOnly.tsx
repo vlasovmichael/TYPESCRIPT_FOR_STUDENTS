@@ -3,18 +3,36 @@ import { getSafeImageUrl } from '@/lib/utils';
 
 import { Product } from '@/types/SliderTypes';
 
+import Link from 'next/link';
+
+import { useLocaleAndTranslations } from '@/hooks/useLocaleAndTranslations';
+
+import classNames from 'classnames';
+import styles from './styles/SliderCategoryOnly.module.scss';
+
 const SliderCategoryOnly = ({ product }: { product: Product }) => {
+  const { locale, t } = useLocaleAndTranslations();
+
   return (
-    <div className="gap-4">
-      <Image
-        src={getSafeImageUrl(product.imageSet[0]) || product.thumbnail}
-        alt={product.name}
-        className="w-full h-64 object-cover rounded"
-        width={600}
-        height={600}
-        priority
-      />
-      <p className="text-xs text-gray-500">{product.category}</p>
+    <div className={styles['Slider--CategoryOnly__item']}>
+      <div className={styles['Slider--CategoryOnly__image']}>
+        <Image
+          src={getSafeImageUrl(product.imageSet[0]) || product.thumbnail}
+          alt={product.name}
+          width={600}
+          height={600}
+          priority
+        />
+        <Link
+          className={classNames(styles['Slider--CategoryOnly__link'], 'btn')}
+          href={`/${locale}/products`}
+        >
+          {t('ViewCategory')}
+        </Link>
+      </div>
+      <span className={styles['Slider--CategoryOnly__category']}>
+        {product.category}
+      </span>
     </div>
   );
 };

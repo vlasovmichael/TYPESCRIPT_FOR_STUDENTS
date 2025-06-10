@@ -1,7 +1,7 @@
 'use client';
 
 import { useSelector } from 'react-redux';
-import { RootState } from '@/lib/store';
+import { RootState } from '@/store/store';
 import { formatPrice } from '@/lib/format';
 
 export function CurrencyPrice({ price }: { price: number }) {

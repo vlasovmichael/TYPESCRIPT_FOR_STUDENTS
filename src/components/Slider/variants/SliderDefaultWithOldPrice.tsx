@@ -2,28 +2,71 @@ import Image from 'next/image';
 import { getSafeImageUrl } from '@/lib/utils';
 import { CurrencyPrice } from '@/components/CurrencyPrice';
 
+import Link from 'next/link';
+import { useLocaleAndTranslations } from '@/hooks/useLocaleAndTranslations';
+
 import { Product } from '@/types/SliderTypes';
 
+import { PhotoProvider, PhotoView } from 'react-photo-view';
+
+import classNames from 'classnames';
+import 'react-photo-view/dist/react-photo-view.css';
+import styles from './styles/SliderDefault.module.scss';
+import oldPriceStyles from './styles/SliderDefaultWithOldPrice.module.scss';
+
+import CartIcon from '@/components/icons/CartIcon';
+import FavouriteIcon from '@/components/icons/FavouriteIcon';
+import ZoomIcon from '@/components/icons/ZoomIcon';
+
 const SliderDefaultWithOldPrice = ({ product }: { product: Product }) => {
+  const { locale, t } = useLocaleAndTranslations();
+
   return (
-    <div className="gap-4">
-      <Image
-        src={getSafeImageUrl(product.imageSet[0]) || product.thumbnail}
-        alt={product.name}
-        className="w-full h-64 object-cover rounded"
-        width={600}
-        height={600}
-        priority
-      />
-      <p className="text-xs text-gray-500">{product.category}</p>
-      <p className="text-xs text-gray-400">Code: {product.code}</p>
-      <p className="text-sm font-bold text-green-600">
-        <CurrencyPrice price={product.price} />
-      </p>
-      <p className="text-xs line-through text-gray-400">
-        <CurrencyPrice price={product.wasPrice} />
-      </p>
-    </div>
+    <PhotoProvider>
+      <div className={styles['Slider--default__item']}>
+        <div className={styles['Slider--default__image']}>
+          <div className={styles['Slider--default__icons']}>
+            <button className={styles['Slider--default__button']}>
+              <CartIcon className="" />
+            </button>
+            <button className={styles['Slider--default__button']}>
+              <FavouriteIcon />
+            </button>
+            <PhotoView src={getSafeImageUrl(product.thumbnail)}>
+              <button className={styles['Slider--default__button']}>
+                <ZoomIcon />
+              </button>
+            </PhotoView>
+          </div>
+          <Link
+            className={classNames(styles['Slider--default__link'], 'btn')}
+            href={`/${locale}/product/${product.id}`}
+          >
+            {t('ViewDetails')}
+          </Link>
+          <Image
+            src={getSafeImageUrl(product.imageSet[0]) || product.thumbnail}
+            alt={product.name}
+            width={600}
+            height={600}
+            priority
+          />
+        </div>
+        <div className={styles['Slider--default__content']}>
+          <span className={styles['Slider--default__category']}>
+            {product.category}
+          </span>
+          <div className={oldPriceStyles['Slider--default__prices']}>
+            <span className={styles['Slider--default__price']}>
+              <CurrencyPrice price={product.price} />
+            </span>
+            <span className={oldPriceStyles['Slider--default__price-old']}>
+              <CurrencyPrice price={product.wasPrice} />
+            </span>
+          </div>
+        </div>
+      </div>
+    </PhotoProvider>
   );
 };
 

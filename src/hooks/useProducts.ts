@@ -3,8 +3,10 @@
 import { useEffect, useState } from 'react';
 import { getProducts } from '@/api/getProducts';
 
+import { Product } from '@/types/SliderTypes';
+
 export const useProducts = () => {
-  const [products, setProducts] = useState([]);
+  const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<null | Error>(null);
 

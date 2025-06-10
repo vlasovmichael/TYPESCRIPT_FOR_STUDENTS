@@ -1,6 +1,4 @@
 // app/[locale]/layout.tsx
-import '../globals.css';
-
 import { ReactNode } from 'react';
 import Providers from '@/store/Providers';
 import I18nProvider from './I18nProvider';
@@ -12,12 +10,12 @@ interface LocaleLayoutProps {
   params: { locale: string };
 }
 
-export default async function LocaleLayout({
-  children,
-  params,
-}: LocaleLayoutProps) {
+export default async function LocaleLayout(props: LocaleLayoutProps) {
+  const { children } = props;
+  const { locale } = await props.params;
+
   return (
-    <I18nProvider locale={params.locale}>
+    <I18nProvider locale={locale}>
       <Providers>
         <Header />
         {children}

@@ -1,0 +1,17 @@
+.Slider--default {
+  &__prices {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    span {
+      font-weight: 400;
+    }
+  }
+
+  &__price-old {
+    margin-left: 1rem;
+    color: var(--color-grey-3);
+    text-decoration: line-through;
+  }
+}

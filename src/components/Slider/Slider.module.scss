@@ -1,0 +1,31 @@
+.Slider {
+  &--imageOnly {
+    // opacity: 0;
+    &__image {
+      // opacity: 0;
+    }
+  }
+
+  &--default {
+    > div {
+      padding: 3.5rem 0;
+    }
+
+    > ul.slick-dots {
+      position: static;
+
+      li {
+        button {
+          &:before {
+            width: 1rem;
+            height: 0.25rem;
+          }
+        }
+        &.slick-active {
+          button {
+          }
+        }
+      }
+    }
+  }
+}

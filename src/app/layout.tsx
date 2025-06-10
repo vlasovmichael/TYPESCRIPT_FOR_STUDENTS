@@ -1,4 +1,6 @@
 // app/layout.tsx
+import './globals.css';
+
 import { Josefin_Sans, Lato } from 'next/font/google';
 
 const josefinSans = Josefin_Sans({

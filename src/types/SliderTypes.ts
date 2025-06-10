@@ -17,11 +17,18 @@ export type Product = {
   code: string;
   thumbnail: string;
   imageSet: string[];
+  activeIndex: number;
 };
 
 export type SliderWithPaginationProps = {
-  items?: Product[];
+  items: Product[];
   loading?: boolean;
   slidesPerView?: number;
-  variant: 'imageOnly' | 'default' | 'defaultWithOldPrice' | 'categoryOnly';
+  variant:
+    | 'imageOnly'
+    | 'default'
+    | 'defaultWithOldPrice'
+    | 'categoryOnly'
+    | 'vertical';
+  useSlider?: boolean;
 };

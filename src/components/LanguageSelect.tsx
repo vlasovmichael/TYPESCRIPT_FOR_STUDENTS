@@ -8,7 +8,7 @@ const languages = [
   { code: 'pl', label: 'Polish' },
 ];
 
-export default function LanguageSelect() {
+const LanguageSelect = () => {
   const router = useRouter();
   const pathname = usePathname();
   const locale = useLocale();
@@ -32,4 +32,6 @@ export default function LanguageSelect() {
       ))}
     </select>
   );
-}
+};
+
+export default LanguageSelect;

@@ -1,0 +1,36 @@
+.Hero {
+  background-color: var(--color-grey-2);
+  height: calc(100vh - 7.5rem);
+
+  > div {
+    height: 100%;
+  }
+
+  &__content {
+    max-width: 35.625rem;
+    margin: auto 0;
+    align-self: flex-start;
+  }
+
+  &__SubTitle {
+    font-family: var(--font-lato), sans-serif;
+    color: var(--color-primary);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    display: inline-block;
+  }
+
+  &__Description {
+    font-family: var(--font-lato), sans-serif;
+    color: var(--color-grey-3);
+    margin-bottom: 1rem;
+  }
+
+  &__Slider {
+    max-width: 44.125rem;
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+  }
+}

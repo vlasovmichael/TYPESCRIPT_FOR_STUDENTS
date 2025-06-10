@@ -15,11 +15,11 @@
   }
 
   &:active {
-    background-color: #004085;
+    background-color: var(--color-primary-light);
   }
 
-  &.disabled {
-    background-color: #6c757d;
+  &[disabled] {
+    background-color: var(--color-grey-3);
     cursor: not-allowed;
   }
 }

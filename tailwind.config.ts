@@ -5,14 +5,17 @@ const config: Config = {
   content: ['./src/**/*.{js,ts,jsx,tsx,mdx}', './styles/globals.css'],
   theme: {
     extend: {
-      colors: {
-        primary: 'rgb(255, 99, 71)',
-        secondary: '#6B7280',
-        accent: '#10B981',
+      keyframes: {
+        wiggleBounce: {
+          '0%, 100%': { transform: 'rotate(0deg) translateY(0)' },
+          '20%': { transform: 'rotate(-5deg) translateY(-1px)' },
+          '40%': { transform: 'rotate(5deg) translateY(-2px)' },
+          '60%': { transform: 'rotate(-3deg) translateY(-1px)' },
+          '80%': { transform: 'rotate(3deg) translateY(-1px)' },
+        },
       },
-      fontFamily: {
-        heading: ['Poppins', 'sans-serif'],
-        body: ['Inter', 'sans-serif'],
+      animation: {
+        wiggleBounce: 'wiggleBounce 0.6s ease-in-out',
       },
     },
   },

@@ -1,22 +1,27 @@
 import Hero from './home/Hero';
 import Featured from './home/Featured';
+import TopCategories from './home/TopCategories';
+import Discount from './home/Discount';
+import Unique from './home/Unique';
+import Trending from './home/Trending';
+import NewsLetter from './home/NewsLetter';
+import Latest from './home/Latest';
+import Blog from './home/Blog';
 
-export default function Home() {
+const Home = () => {
   return (
-    <main className="p-8">
-      {/* <section>
-        <h2 className="text-2xl mb-4">Popular</h2>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {products.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-            {products.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
-      </section> */}
+    <main className="">
       <Hero />
       <Featured />
+      <Latest />
+      <Unique />
+      <Trending />
+      <Discount />
+      <TopCategories />
+      <NewsLetter />
+      <Blog />
     </main>
   );
-}
+};
+
+export default Home;

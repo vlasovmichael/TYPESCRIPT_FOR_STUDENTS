@@ -1,0 +1,87 @@
+.Header {
+}
+
+.TopBar {
+  background-color: var(--color-tertiary);
+  color: var(--color-white);
+  padding: 0.4376rem 0;
+
+  &__info {
+    display: flex;
+    align-items: center;
+  }
+
+  &__contact {
+    display: flex;
+    align-items: center;
+    transition: all 0.2s ease-out;
+
+    &:hover {
+      color: var(--color-grey-2);
+
+      svg {
+        fill: var(--color-grey-2);
+      }
+    }
+
+    svg {
+      fill: var(--color-white);
+      margin-right: 0.5rem;
+      transition: all 0.2s ease-out;
+    }
+
+    &:not(:last-child) {
+      margin-right: 1rem;
+    }
+  }
+
+  &__cart {
+    margin-left: 1rem;
+    padding: 0.3rem;
+    position: relative;
+
+    svg {
+      fill: var(--color-white);
+      transition: all 0.1s ease-out;
+    }
+
+    &:hover svg {
+      fill: var(--color-grey-2);
+    }
+  }
+}
+
+.NavBar {
+  background-color: var(--color-white);
+  padding: 1rem 0;
+  color: var(--color-black);
+
+  &__link {
+    line-height: 1.25rem;
+    align-self: end;
+    transition: all 0.2s ease;
+
+    &:hover {
+      color: var(--color-grey-3);
+    }
+
+    &.is-active {
+      color: var(--color-primary);
+    }
+  }
+
+  &__logo {
+    margin-right: 3rem;
+
+    &:hover svg {
+      fill: transparent;
+      stroke: var(--color-black);
+    }
+
+    svg {
+      fill: var(--color-black);
+      stroke: transparent;
+      transition: all 0.2s ease;
+    }
+  }
+}
