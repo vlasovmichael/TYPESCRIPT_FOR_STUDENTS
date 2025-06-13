@@ -1,7 +1,6 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-
 import styles from './styles/NewsLetter.module.scss';
 
 export const NewsLetter = () => {

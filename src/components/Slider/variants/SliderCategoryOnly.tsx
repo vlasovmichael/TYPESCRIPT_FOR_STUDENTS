@@ -1,12 +1,8 @@
 import Image from 'next/image';
 import { getSafeImageUrl } from '@/lib/utils';
-
 import { Product } from '@/types/SliderTypes';
-
 import Link from 'next/link';
-
 import { useLocaleAndTranslations } from '@/hooks/useLocaleAndTranslations';
-
 import classNames from 'classnames';
 import styles from './styles/SliderCategoryOnly.module.scss';
 

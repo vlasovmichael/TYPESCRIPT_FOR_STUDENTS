@@ -43,7 +43,7 @@ const SliderVertical = ({
     dispatch(addToCart({ id, name, price, quantity: 1 }));
   };
 
-  console.log(product);
+  // console.log(product);
 
   return (
     <PhotoProvider>

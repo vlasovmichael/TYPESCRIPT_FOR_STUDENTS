@@ -1,7 +1,7 @@
 import { Skeleton } from './Skeleton';
 import { SliderItem } from './SliderItem';
-
 import { SliderWithPaginationProps } from '@/types/SliderTypes';
+import { useHasMounted } from '@/hooks/useHasMounted';
 
 export const SliderWithPagination = ({
   items = [],
@@ -10,6 +10,12 @@ export const SliderWithPagination = ({
   variant,
   useSlider = true,
 }: SliderWithPaginationProps) => {
+  const hasMounted = useHasMounted();
+
+  if (!hasMounted) {
+    return null;
+  }
+
   return (
     <>
       {loading ? (

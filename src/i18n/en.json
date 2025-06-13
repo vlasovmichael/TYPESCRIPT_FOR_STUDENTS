@@ -15,7 +15,6 @@
     "blogTitle": "Leatest Blog",
     "newsLetterTitle": "Get Latest Update By Subscribe 0ur Newsletter",
     "Subscribe": "Subscribe",
-    "DiscountTitle": "Discount Item",
     "addToCart": "Add To Cart",
     "relatedProducts": "Related Products",
     "uniqueHeader": "Unique Features Of leatest & Trending Poducts",
@@ -23,6 +22,10 @@
     "uniqueListTwo": "Reinforced with double wood dowels, glue, screw - nails corner",
     "uniqueListThree": "Arms, backs and seats are structurally reinforced",
     "leatestHeader": "Leatest Products",
+    "footerPlaceholder": "Enter Email Address",
+    "signUp": "Sign Up",
+    "footerAddress": "17 Princess Road, London, Greater London NW1 8JR, UK",
+    "footerBottomDev": "All Rights Reserved",
     "footer": {
         "categories": "Categories",
         "customerCare": "Customer Care",
@@ -46,5 +49,26 @@
     "blog": {
         "topTrends2023": "Top essential Trends in 2021",
         "readMore": "Read More"
+    },
+    "latestProductsArrival": "New Arrival",
+    "latestProductsSeller": "Best Seller",
+    "latestProductsFeatured": "Featured",
+    "latestProductsOffer": "Special Offer",
+    "discountSection": {
+        "headphonesLabel": "Headphones",
+        "laptopLabel": "Laptop",
+        "otherLabel": "Other",
+        "headphonesTitle": "20% Discount Of All Products",
+        "headphonesSubTitle": "Headphones Compact",
+        "discountButton": "Shop Now",
+        "feature1": "Simple neutral colours.",
+        "feature2": "Material expose like metals",
+        "feature3": "Clear lines and geomatric figures",
+        "feature4": "Material expose like metals",
+        "laptopTitle": "30% Discount Of All Products",
+        "laptopSubTitle": "Laptop Tab",
+        "otherTitle": "50% Discount Of All Products",
+        "otherSubTitle": "Other Tab",
+        "DiscountTitle": "Discount Item"
     }
 }

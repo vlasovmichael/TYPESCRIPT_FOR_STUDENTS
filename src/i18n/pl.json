@@ -14,15 +14,18 @@
     "ViewCategory": "Zobacz kategorię",
     "blogTitle": "Najnowszy blog",
     "newsLetterTitle": "Otrzymaj najnowsze aktualizacje, subskrybując nasz biuletyn",
-    "Subscribe": "Subskrybować",
-    "DiscountTitle": "Przedmiot przeceniony",
+    "Subscribe": "Subskrybuj",
     "addToCart": "Dodaj do koszyka",
     "relatedProducts": "Produkty powiązane",
     "uniqueHeader": "Unikalne cechy najnowszych i najmodniejszych produktów",
     "uniqueListOne": "Wszystkie ramy wykonane z litego drewna i laminatów",
-    "uniqueListTwo": "Wzmocnione podwójnymi kołkami drewnianymi, klejem, śrubami - gwoździami narożnymi",
+    "uniqueListTwo": "Wzmocnione podwójnymi kołkami drewnianymi, klejem, śrubami, gwoździami narożnymi",
     "uniqueListThree": "Podłokietniki, oparcia i siedziska są wzmocnione konstrukcyjnie",
     "leatestHeader": "Najnowsze produkty",
+    "footerPlaceholder": "Wprowadź adres e-mail",
+    "signUp": "Zapisz się",
+    "footerAddress": "17 Princess Road, Londyn, Wielki Londyn NW1 8JR, Wielka Brytania",
+    "footerBottomDev": "Wszelkie prawa zastrzeżone",
     "footer": {
         "categories": "Kategorie",
         "customerCare": "Obsługa klienta",
@@ -46,5 +49,26 @@
     "blog": {
         "topTrends2023": "Najważniejsze trendy w 2021 r.",
         "readMore": "Przeczytaj więcej"
+    },
+    "latestProductsArrival": "Nowość",
+    "latestProductsSeller": "Najlepiej sprzedający się",
+    "latestProductsFeatured": "Wyróżniony",
+    "latestProductsOffer": "Oferta specjalna",
+    "discountSection": {
+        "headphonesLabel": "Słuchawki",
+        "laptopLabel": "Laptop",
+        "otherLabel": "Inny",
+        "headphonesTitle": "20% zniżki na wszystkie produkty",
+        "headphonesSubTitle": "Słuchawki Kompaktowe",
+        "discountButton": "Kup teraz",
+        "feature1": "Proste, neutralne kolory.",
+        "feature2": "Materiał narażony na działanie czynników takich jak metale",
+        "feature3": "Wyraźne linie i figury geometryczne",
+        "feature4": "Materiał narażony na działanie czynników takich jak metale",
+        "laptopTitle": "30% zniżki na wszystkie produkty",
+        "laptopSubTitle": "Karta laptopa",
+        "otherTitle": "50% zniżki na wszystkie produkty",
+        "otherSubTitle": "Inne zakładki",
+        "DiscountTitle": "Przedmiot przeceniony"
     }
 }

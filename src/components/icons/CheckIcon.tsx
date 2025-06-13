@@ -8,7 +8,6 @@ const Checkicon = (props: React.SVGProps<SVGSVGElement>) => (
     {...props}
   >
     <path
-      stroke="#101750"
       strokeLinecap="round"
       strokeLinejoin="round"
       d="m1 8.25 5.25 5.25L19 .75"

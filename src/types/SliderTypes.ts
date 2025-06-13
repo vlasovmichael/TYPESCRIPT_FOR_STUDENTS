@@ -24,7 +24,7 @@ export type SliderWithPaginationProps = {
   items: Product[];
   loading?: boolean;
   slidesPerView?: number;
-  variant:
+  variant?:
     | 'imageOnly'
     | 'default'
     | 'defaultWithOldPrice'

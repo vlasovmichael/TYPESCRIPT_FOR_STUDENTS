@@ -1,11 +1,10 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-
 import { useProducts } from '@/hooks/useProducts';
-
 import { filterProductsByCategory } from '@/lib/filterProductsByCategory';
 import { SliderWithPagination } from '@/components/Slider/Slider';
+import styles from './styles/Trending.module.scss';
 
 const PRODUCTS_SLICE_END = 4;
 
@@ -24,15 +23,18 @@ export const Trending = () => {
   const productsToRender = featuredProducts.slice(0, PRODUCTS_SLICE_END);
 
   return (
-    <section className="p-8">
-      <h2 className="text-center mb-8">{t('TrendingProducts')}</h2>
+    <section className={styles.Trending}>
+      <div className="container mx-auto">
+        <h2 className="text-center">{t('TrendingProducts')}</h2>
 
-      <SliderWithPagination
-        items={productsToRender}
-        loading={loading}
-        variant="defaultWithOldPrice"
-        useSlider={false}
-      />
+        <SliderWithPagination
+          items={productsToRender}
+          loading={loading}
+          variant="defaultWithOldPrice"
+          slidesPerView={4}
+          useSlider={false}
+        />
+      </div>
     </section>
   );
 };

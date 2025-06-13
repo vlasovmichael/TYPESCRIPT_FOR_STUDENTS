@@ -32,14 +32,17 @@ const TopBar = () => {
     <nav className={classNames(styles.TopBar)}>
       <div className="LayoutBox flex justify-between items-center max-w-6xl mx-auto">
         <div className={styles.TopBar__info}>
-          <a className={styles.TopBar__contact} href="">
+          <Link
+            className={styles.TopBar__contact}
+            href="mailto:mhhasanul@gmail.com"
+          >
             <EmailIcon className="" />
             mhhasanul@gmail.com
-          </a>
-          <a className={styles.TopBar__contact} href="">
+          </Link>
+          <Link className={styles.TopBar__contact} href="tel:+1234567890">
             <PhoneIcon className="" />
             (12345)67890
-          </a>
+          </Link>
         </div>
         <div className="TopBar__main flex items-center">
           <LanguageSelect />

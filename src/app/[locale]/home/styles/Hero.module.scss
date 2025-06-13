@@ -1,6 +1,7 @@
 .Hero {
   background-color: var(--color-grey-2);
   height: calc(100vh - 7.5rem);
+  position: relative;
 
   > div {
     height: 100%;
@@ -30,7 +31,32 @@
     max-width: 44.125rem;
     position: absolute;
     top: 50%;
-    right: 0;
+    right: -15%;
     transform: translateY(-50%);
+  }
+
+  :global(.slick-slider) {
+    position: static;
+  }
+
+  :global(.slick-dots) {
+    text-align: left;
+    left: -10%;
+  }
+
+  :global(.slick-dots li button:before) {
+    display: none;
+  }
+
+  :global(.slick-dots li button) {
+    width: 0.75rem;
+    height: 0.75rem;
+    border: 1px solid var(--color-primary);
+    transform: rotate(45deg);
+    transition: all 0.2s ease;
+  }
+
+  :global(.slick-dots li.slick-active button) {
+    background-color: var(--color-primary);
   }
 }

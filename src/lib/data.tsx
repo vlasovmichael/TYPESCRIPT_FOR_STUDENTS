@@ -2,6 +2,7 @@ import CheckIcon from '@/components/icons/CheckIcon';
 import FacebookIcon from '@/components/icons/FacebookIcon';
 import TwitterIcon from '@/components/icons/TwitterIcon';
 import InstagramIcon from '@/components/icons/InstagramIcon';
+import Image from 'next/image';
 
 export const blogs = [
   {
@@ -36,103 +37,133 @@ export const blogs = [
   },
 ];
 
-export const discountData = [
+export const discountData = (t: (key: string) => string) => [
   {
-    label: 'Headphones',
+    label: t('headphonesLabel'),
     content: (
       <>
-        <h3>20% Discount Of All Products</h3>
-        <div className="subtitle">Headphones Compact</div>
-        <p>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Eu eget
-          feugiat habitasse nec, bibendum condimentum.
-        </p>
-        <ul>
-          <li>
-            <CheckIcon />
-            Material expose like metals
-          </li>
-          <li>
-            <CheckIcon />
-            Simple neutral colours.
-          </li>
-          <li>
-            <CheckIcon />
-            Clear lines and geomatric figures
-          </li>
-          <li>
-            <CheckIcon />
-            Material expose like metals
-          </li>
-        </ul>
-        <button className="btn">Shop Now</button>
-        <img src="/assets/headphones.png" alt="Headphones" />
+        <div className="Tabs__main">
+          <h3 className="Tabs__title">{t('headphonesTitle')}</h3>
+          <div className="Tabs__subtitle subtitle">
+            {t('headphonesSubTitle')}
+          </div>
+          <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Eu eget
+            feugiat habitasse nec, bibendum condimentum.
+          </p>
+          <ul>
+            <li>
+              <CheckIcon />
+              {t('feature2')}
+            </li>
+            <li>
+              <CheckIcon />
+              {t('feature1')}
+              Simple neutral colours.
+            </li>
+            <li>
+              <CheckIcon />
+              {t('feature4')}
+            </li>
+            <li>
+              <CheckIcon />
+              {t('feature3')}
+            </li>
+          </ul>
+          <button className="btn">{t('discountButton')}</button>
+        </div>
+        <div className="Tabs__image">
+          <Image
+            width={450}
+            height={500}
+            src="/assets/headphones.png"
+            alt="Headphones"
+          />
+        </div>
       </>
     ),
   },
   {
-    label: 'Laptop',
+    label: t('laptopLabel'),
     content: (
       <>
-        <h3>30% Discount Of All Products</h3>
-        <div className="subtitle">Laptop Tab</div>
-        <p>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Eu eget
-          feugiat habitasse nec, bibendum condimentum.
-        </p>
-        <ul>
-          <li>
-            <CheckIcon />
-            Simple neutral colours.
-          </li>
-          <li>
-            <CheckIcon />
-            Material expose like metals
-          </li>
-          <li>
-            <CheckIcon />
-            Clear lines and geomatric figures
-          </li>
-          <li>
-            <CheckIcon />
-            Material expose like metals
-          </li>
-        </ul>
-        <button className="btn">Shop Now</button>
-        <img src="/assets/laptop.jpg" alt="Laptop" />
+        <div className="Tabs__main">
+          <h3 className="Tabs__title">{t('laptopTitle')}</h3>
+          <div className="Tabs__subtitle subtitle">{t('laptopSubTitle')}</div>
+          <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Eu eget
+            feugiat habitasse nec, bibendum condimentum.
+          </p>
+          <ul>
+            <li>
+              <CheckIcon />
+              {t('feature1')}
+            </li>
+            <li>
+              <CheckIcon />
+              {t('feature2')}
+            </li>
+            <li>
+              <CheckIcon />
+              {t('feature3')}
+            </li>
+            <li>
+              <CheckIcon />
+              {t('feature4')}
+            </li>
+          </ul>
+          <button className="btn">{t('discountButton')}</button>
+        </div>
+        <div className="Tabs__image">
+          <Image
+            width={450}
+            height={500}
+            src="/assets/laptop.png"
+            alt="Laptop"
+          />
+        </div>
       </>
     ),
   },
   {
-    label: 'Other',
+    label: t('otherLabel'),
     content: (
       <>
-        <h3>50% Discount Of All Products</h3>
-        <div className="subtitle">Other Tab</div>
-        <p>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Eu eget
-          feugiat habitasse nec, bibendum condimentum.
-        </p>
-        <ul>
-          <li>
-            <CheckIcon />
-            Clear lines and geomatric figures
-          </li>
-          <li>
-            <CheckIcon />
-            Material expose like metals
-          </li>
-          <li>
-            <CheckIcon />
-            Simple neutral colours.
-          </li>
-          <li>
-            <CheckIcon />
-            Material expose like metals
-          </li>
-        </ul>
-        <button className="btn">Shop Now</button>
-        <img src="/assets/tortuga.png" alt="Other" />
+        <div className="Tabs__main">
+          <h3 className="Tabs__title">{t('otherTitle')}</h3>
+          <div className="Tabs__subtitle subtitle">{t('otherSubTitle')}</div>
+          <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Eu eget
+            feugiat habitasse nec, bibendum condimentum.
+          </p>
+          <ul>
+            <li>
+              <CheckIcon />
+              {t('feature4')}
+            </li>
+            <li>
+              <CheckIcon />
+              {t('feature2')}
+            </li>
+            <li>
+              <CheckIcon />
+              {t('feature1')}
+            </li>
+            <li>
+              <CheckIcon />
+              {t('feature3')}
+            </li>
+          </ul>
+          <button className="btn">{t('discountButton')}</button>
+        </div>
+        <div className="Tabs__image">
+          <Image
+            width={450}
+            height={500}
+            src="/assets/tortuga.png"
+            alt="Other"
+          />
+        </div>
       </>
     ),
   },
@@ -143,7 +174,7 @@ export const ProductDescription = [
     label: 'Description',
     content: (
       <>
-        <div className="subtitle">Varius tempor.</div>
+        <div className="Tabs__subtitle subtitle">Varius tempor.</div>
         <p>
           Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras ac quam
           dolor. In dignissim lectus sed nisl tempor, ac porttitor libero
@@ -155,7 +186,7 @@ export const ProductDescription = [
           nisi. Mauris ullamcorper quis nisl sed dictum. Maecenas quam risus,
           congue quis accumsan at, imperdiet sed lectus. Aliquam in est purus
         </p>
-        <div className="subtitle">More details</div>
+        <div className="Tabs__subtitle subtitle">More details</div>
         <ul>
           <li>
             <CheckIcon />
@@ -192,7 +223,7 @@ export const ProductDescription = [
     label: 'Additional Info',
     content: (
       <>
-        <div className="subtitle">Additional Info</div>
+        <div className="Tabs__subtitle subtitle">Additional Info</div>
         <p>
           Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras ac quam
           dolor. In dignissim lectus sed nisl tempor, ac porttitor libero
@@ -204,7 +235,7 @@ export const ProductDescription = [
           nisi. Mauris ullamcorper quis nisl sed dictum. Maecenas quam risus,
           congue quis accumsan at, imperdiet sed lectus. Aliquam in est purus
         </p>
-        <div className="subtitle">More details</div>
+        <div className="Tabs__subtitle subtitle">More details</div>
         <p>
           Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras ac quam
           dolor. In dignissim lectus sed nisl tempor, ac porttitor libero
@@ -241,7 +272,7 @@ export const ProductDescription = [
     label: 'Reviews',
     content: (
       <>
-        <div className="subtitle">Reviews</div>
+        <div className="Tabs__subtitle subtitle">Reviews</div>
         <p>
           Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras ac quam
           dolor. In dignissim lectus sed nisl tempor, ac porttitor libero
@@ -253,7 +284,7 @@ export const ProductDescription = [
           nisi. Mauris ullamcorper quis nisl sed dictum. Maecenas quam risus,
           congue quis accumsan at, imperdiet sed lectus. Aliquam in est purus
         </p>
-        <div className="subtitle">More details</div>
+        <div className="Tabs__subtitle subtitle">More details</div>
         <p>
           Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras ac quam
           dolor. In dignissim lectus sed nisl tempor, ac porttitor libero
@@ -272,10 +303,10 @@ export const ProductDescription = [
     label: 'Video',
     content: (
       <>
-        <div className="subtitle">Video</div>
+        <div className="Tabs__subtitle subtitle">Video</div>
         <div className="aspect-w-16 aspect-h-9">
           <iframe
-            src="https://www.youtube.com/embed/n4OflWszcZ0"
+            src="https://www.youtube.com/embed/C4sAzkqrRQ0"
             title="YouTube video player"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen

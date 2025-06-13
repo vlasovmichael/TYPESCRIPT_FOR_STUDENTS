@@ -1,8 +1,33 @@
 .Footer {
-  background-color: var(--color-grey-1);
+  &__top {
+    background-color: var(--color-grey-1);
+    color: var(--color-grey-3);
+    padding: 6rem 0 8.7rem;
+
+    ul {
+      li {
+        &:not(:last-child) {
+          margin-bottom: 1.25rem;
+        }
+
+        a {
+          font-family: var(--font-lato), sans-serif;
+          color: var(--color-grey-3);
+          font-size: 1rem;
+        }
+      }
+    }
+  }
+
+  &__address {
+    font-family: var(--font-lato), sans-serif;
+    margin-top: 2.1rem;
+    display: inline-block;
+  }
 
   &__logo {
-    margin-right: 3rem;
+    display: inline-block;
+    margin-bottom: 1.6rem;
 
     &:hover svg {
       fill: transparent;
@@ -14,5 +39,27 @@
       stroke: transparent;
       transition: all 0.2s ease;
     }
+  }
+
+  &__bottom {
+    background-color: var(--color-grey-2);
+
+    span {
+      font-family: var(--font-lato), sans-serif;
+      font-size: 0.875rem;
+      color: var(--color-grey-3);
+    }
+  }
+
+  &__info {
+    max-width: 19rem;
+  }
+
+  &__content {
+    margin-left: 9rem;
+  }
+
+  &__subtitle {
+    margin-bottom: 1.7rem;
   }
 }

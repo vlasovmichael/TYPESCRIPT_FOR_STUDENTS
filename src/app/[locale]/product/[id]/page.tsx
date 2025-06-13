@@ -4,21 +4,13 @@ import { use } from 'react';
 import { useProducts } from '@/hooks/useProducts';
 import { notFound } from 'next/navigation';
 import { CurrencyPrice } from '@/components/CurrencyPrice';
-
 import { useTranslations } from 'next-intl';
-
 import { filterProductsByCategory } from '@/lib/filterProductsByCategory';
-
 import { SliderWithPagination } from '@/components/Slider/Slider';
-
 import StarRating from '@/components/StarRating/StarRating';
-
 import Tabs from '@/components/Tabs/Tabs';
 import { ProductDescription } from '@/lib/data';
-
-// import Image from 'next/image';
 import { Product } from '@/types/SliderTypes';
-
 import { useDispatch } from 'react-redux';
 import { addToCart } from '@/store/slices/cartSlice';
 
@@ -32,7 +24,7 @@ type Props = {
 
 const AMOUNT_OF_SLIDES = 4;
 
-export default function ProductPage({ params }: Props) {
+export const ProductPage = ({ params }: Props) => {
   const t = useTranslations();
 
   const resolvedParams = use(params);
@@ -60,8 +52,6 @@ export default function ProductPage({ params }: Props) {
     product.category,
   ]);
   const productsToRender = featuredProducts.slice(0, AMOUNT_OF_SLIDES);
-
-  console.log(product);
 
   return (
     <>
@@ -98,4 +88,6 @@ export default function ProductPage({ params }: Props) {
       </section>
     </>
   );
-}
+};
+
+export default ProductPage;

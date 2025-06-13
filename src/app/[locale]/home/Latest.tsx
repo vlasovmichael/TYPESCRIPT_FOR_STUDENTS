@@ -5,6 +5,8 @@ import Tabs from '@/components/Tabs/Tabs';
 import { SliderWithPagination } from '@/components/Slider/Slider';
 import { filterProductsByCategory } from '@/lib/filterProductsByCategory';
 import { useProducts } from '@/hooks/useProducts';
+import styles from './styles/Latest.module.scss';
+// import classNames from 'classnames';
 
 const PRODUCTS_NEW_ARRIVAL = 8;
 const PRODUCTS_BEST_SELLERS = 16;
@@ -13,7 +15,6 @@ const PRODUCTS_SPECIAL_OFFER = 32;
 
 export const Latest = () => {
   const t = useTranslations();
-
   const { products, loading } = useProducts();
 
   const categories = [
@@ -40,7 +41,7 @@ export const Latest = () => {
 
   const LatestProducts = [
     {
-      label: 'New Arrival',
+      label: t('latestProductsArrival'),
       content: (
         <SliderWithPagination
           items={productsNewArrival}
@@ -52,7 +53,7 @@ export const Latest = () => {
       ),
     },
     {
-      label: 'Best Seller',
+      label: t('latestProductsSeller'),
       content: (
         <SliderWithPagination
           items={productsBestSellers}
@@ -64,7 +65,7 @@ export const Latest = () => {
       ),
     },
     {
-      label: 'Featured',
+      label: t('latestProductsFeatured'),
       content: (
         <SliderWithPagination
           items={productsFeatured}
@@ -76,7 +77,7 @@ export const Latest = () => {
       ),
     },
     {
-      label: 'Special Offer',
+      label: t('latestProductsOffer'),
       content: (
         <SliderWithPagination
           items={productsSpecialOffer}
@@ -90,9 +91,11 @@ export const Latest = () => {
   ];
 
   return (
-    <section className="p-8">
-      <h2 className="text-center mb-8">{t('leatestHeader')}</h2>
-      <Tabs tabs={LatestProducts} />
+    <section className={styles.Latest}>
+      <div className="container mx-auto">
+        <h2 className="text-center mb-8">{t('leatestHeader')}</h2>
+        <Tabs tabs={LatestProducts} />
+      </div>
     </section>
   );
 };

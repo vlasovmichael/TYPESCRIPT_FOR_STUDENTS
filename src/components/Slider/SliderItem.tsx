@@ -2,22 +2,22 @@
 
 import React, { useState, useRef, useLayoutEffect } from 'react';
 import Slider from 'react-slick';
-
-import '@/styles/slick.scss';
-import '@/styles/slick-utils.scss';
-
 import { useParams } from 'next/navigation';
 import getComponentByVariant from './variants/SliderVariants';
 import { SliderWithPaginationProps } from '@/types/SliderTypes';
+import { Skeleton } from './Skeleton';
 
 import classNames from 'classnames';
+import '@/styles/slick.scss';
+import '@/styles/slick-utils.scss';
 import styles from './Slider.module.scss';
 
 export const SliderItem = ({
   items,
   slidesPerView = 1,
+  loading,
   variant,
-  useSlider = true,
+  useSlider,
 }: SliderWithPaginationProps) => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
@@ -46,12 +46,13 @@ export const SliderItem = ({
     return (
       <div
         className={classNames(
-          styles[`Slider--${variant}`],
+          // styles[`Slider--${variant}`],
+          'Slider--destroyed',
           'grid grid-cols-2 md:grid-cols-4 gap-2',
         )}
       >
         {items.map((product) => (
-          <div key={product.id} className="px-2">
+          <div key={product.id}>
             {getComponentByVariant(variant, product, 0)}
           </div>
         ))}
@@ -61,7 +62,7 @@ export const SliderItem = ({
 
   const settings = {
     dots: true,
-    infinite: !isVertical,
+    infinite: isVertical,
     speed: 500,
     fade: isVertical,
     slidesToShow: slidesPerView,
@@ -97,8 +98,8 @@ export const SliderItem = ({
       }));
 
   return (
-    <div className={classNames(styles[`Slider--${variant}`], 'gap-4')}>
-      {isVertical && (
+    <div className={classNames(styles[`Slider--${variant}`])}>
+      {/* {isVertical && (
         <div className="w-[100px]">
           <Slider {...thumbSettings} ref={thumbSliderRef}>
             {currentProduct.imageSet.map((img, i) => (
@@ -112,17 +113,15 @@ export const SliderItem = ({
             ))}
           </Slider>
         </div>
-      )}
+      )} */}
 
-      <div className="">
-        <Slider {...settings} ref={mainSliderRef}>
-          {slides.map(({ product }) => (
-            <div key={product.id} className="px-2">
-              {getComponentByVariant(variant, product, currentImageIndex)}
-            </div>
-          ))}
-        </Slider>
-      </div>
+      <Slider {...settings} ref={mainSliderRef}>
+        {slides.map(({ product }) => (
+          <div key={product.id}>
+            {getComponentByVariant(variant, product, currentImageIndex)}
+          </div>
+        ))}
+      </Slider>
     </div>
   );
 };
