@@ -25,6 +25,7 @@ type Props = {
   name: string;
   price: number;
   quantity: number;
+  imageSet: string[];
 };
 
 const SliderVertical = ({
@@ -40,7 +41,7 @@ const SliderVertical = ({
   const dispatch = useDispatch();
 
   const handleAdd = () => {
-    dispatch(addToCart({ id, name, price, quantity: 1 }));
+    dispatch(addToCart({ id, name, price, quantity: 1, imageSet }));
   };
 
   // console.log(product);

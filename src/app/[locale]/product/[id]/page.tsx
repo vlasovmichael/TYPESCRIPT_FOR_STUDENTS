@@ -13,6 +13,7 @@ import { ProductDescription } from '@/lib/data';
 import { Product } from '@/types/SliderTypes';
 import { useDispatch } from 'react-redux';
 import { addToCart } from '@/store/slices/cartSlice';
+import styles from './ProductItem.module.scss';
 
 type Props = {
   product: Product;
@@ -37,7 +38,7 @@ export const ProductPage = ({ params }: Props) => {
   const dispatch = useDispatch();
 
   const handleAdd = () => {
-    dispatch(addToCart({ id, name, price, quantity: 1 }));
+    dispatch(addToCart({ id, name, price, quantity: 1, imageSet }));
   };
 
   if (loading) {
@@ -46,7 +47,7 @@ export const ProductPage = ({ params }: Props) => {
   if (error) return <p>Something went wrong</p>;
   if (!product) return notFound();
 
-  const { id, name, price } = product;
+  const { id, name, price, imageSet } = product;
 
   const featuredProducts = filterProductsByCategory(products, [
     product.category,
@@ -54,39 +55,41 @@ export const ProductPage = ({ params }: Props) => {
   const productsToRender = featuredProducts.slice(0, AMOUNT_OF_SLIDES);
 
   return (
-    <>
-      <div className="max-w-2xl mx-auto">
-        <SliderWithPagination
-          items={[product]}
-          loading={loading}
-          variant="vertical"
-        />
-        <h1 className="text-2xl font-bold">{product.name}</h1>
-        <p className="text-pink-600 text-xl">
-          <CurrencyPrice price={product.price} />
-        </p>
-        <p className="text-pink-600 text-xl">
-          <CurrencyPrice price={product.wasPrice} />
-        </p>
-        <p className="mt-4">{product.description}</p>
-        <StarRating value={product.rating.value} />
-        <button onClick={handleAdd} className="btn">
-          {t('addToCart')}
-        </button>
+    <div className={styles.ProductItem}>
+      <div className="container mx-auto">
+        <div>
+          <SliderWithPagination
+            items={[product]}
+            loading={loading}
+            variant="vertical"
+          />
+          <h1 className="text-2xl font-bold">{product.name}</h1>
+          <p className="text-pink-600 text-xl">
+            <CurrencyPrice price={product.price} />
+          </p>
+          <p className="text-pink-600 text-xl">
+            <CurrencyPrice price={product.wasPrice} />
+          </p>
+          <p className="mt-4">{product.description}</p>
+          <StarRating value={product.rating.value} />
+          <button onClick={handleAdd} className="btn">
+            {t('addToCart')}
+          </button>
+        </div>
+        <section>
+          <Tabs tabs={ProductDescription} />
+        </section>
+        <section>
+          <h2>{t('relatedProducts')}</h2>
+          <SliderWithPagination
+            items={productsToRender}
+            loading={loading}
+            variant="default"
+            useSlider={false}
+          />
+        </section>
       </div>
-      <section>
-        <Tabs tabs={ProductDescription} />
-      </section>
-      <section className='className="max-w-2xl mx-auto"'>
-        <h2>{t('relatedProducts')}</h2>
-        <SliderWithPagination
-          items={productsToRender}
-          loading={loading}
-          variant="default"
-          useSlider={false}
-        />
-      </section>
-    </>
+    </div>
   );
 };
 

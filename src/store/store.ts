@@ -14,18 +14,20 @@ import storage from 'redux-persist/lib/storage';
 
 import currencyReducer from './slices/currencySlice';
 import searchReducer from './slices/searchSlice';
+import layoutReducer from './slices/layoutSlice';
 import cartReducer from './slices/cartSlice';
 
 const rootReducer = combineReducers({
   currency: currencyReducer,
   search: searchReducer,
+  layout: layoutReducer,
   cart: cartReducer,
 });
 
 const persistConfig = {
   key: 'root',
   storage,
-  whitelist: ['currency', 'cart'],
+  whitelist: ['currency', 'cart', 'layout'],
 };
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);

@@ -41,7 +41,7 @@ export const discountData = (t: (key: string) => string) => [
   {
     label: t('headphonesLabel'),
     content: (
-      <>
+      <div className="Tabs__inner">
         <div className="Tabs__main">
           <h3 className="Tabs__title">{t('headphonesTitle')}</h3>
           <div className="Tabs__subtitle subtitle">
@@ -80,13 +80,13 @@ export const discountData = (t: (key: string) => string) => [
             alt="Headphones"
           />
         </div>
-      </>
+      </div>
     ),
   },
   {
     label: t('laptopLabel'),
     content: (
-      <>
+      <div className="Tabs__inner">
         <div className="Tabs__main">
           <h3 className="Tabs__title">{t('laptopTitle')}</h3>
           <div className="Tabs__subtitle subtitle">{t('laptopSubTitle')}</div>
@@ -122,13 +122,13 @@ export const discountData = (t: (key: string) => string) => [
             alt="Laptop"
           />
         </div>
-      </>
+      </div>
     ),
   },
   {
     label: t('otherLabel'),
     content: (
-      <>
+      <div className="Tabs__inner">
         <div className="Tabs__main">
           <h3 className="Tabs__title">{t('otherTitle')}</h3>
           <div className="Tabs__subtitle subtitle">{t('otherSubTitle')}</div>
@@ -164,7 +164,7 @@ export const discountData = (t: (key: string) => string) => [
             alt="Other"
           />
         </div>
-      </>
+      </div>
     ),
   },
 ];
@@ -320,6 +320,7 @@ export const ProductDescription = [
 
 export const footerData = [
   {
+    id: 1,
     title: 'categories',
     links: [
       { href: '#', text: 'laptops' },
@@ -330,6 +331,7 @@ export const footerData = [
     ],
   },
   {
+    id: 2,
     title: 'customerCare',
     links: [
       { href: '#', text: 'myAccount' },
@@ -340,6 +342,7 @@ export const footerData = [
     ],
   },
   {
+    id: 3,
     title: 'pages',
     links: [
       { href: '#', text: 'blog' },

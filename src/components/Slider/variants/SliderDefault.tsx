@@ -22,12 +22,12 @@ import { addToCart } from '@/store/slices/cartSlice';
 
 const SliderDefault = ({ product }: { product: Product }) => {
   const { locale, t } = useLocaleAndTranslations();
-  const { id, name, price, activeIndex } = product;
+  const { id, name, price, activeIndex, imageSet } = product;
 
   const dispatch = useDispatch();
 
   const handleAdd = () => {
-    dispatch(addToCart({ id, name, price, quantity: 1 }));
+    dispatch(addToCart({ id, name, price, quantity: 1, imageSet }));
   };
 
   return (
@@ -54,7 +54,7 @@ const SliderDefault = ({ product }: { product: Product }) => {
             {t('ViewDetails')}
           </Link>
           <Image
-            src={getSafeImageUrl(product.imageSet[0]) || product.thumbnail}
+            src={getSafeImageUrl(product.imageSet[0])}
             alt={product.name}
             width={600}
             height={600}

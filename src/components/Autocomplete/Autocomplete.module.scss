@@ -1,0 +1,29 @@
+.Autocomplete {
+  position: relative;
+  width: 18.75rem;
+
+  &__list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--color-white);
+    border: 1px solid var(--color-grey-2);
+    max-height: 9.375rem;
+    overflow-y: auto;
+    z-index: 100;
+    border-radius: var(--border-radius);
+  }
+
+  &__item {
+    padding: 0.5rem;
+    cursor: pointer;
+    color: var(--color-black);
+    font-size: 0.875rem;
+    transition: all 0.2s ease;
+
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+}

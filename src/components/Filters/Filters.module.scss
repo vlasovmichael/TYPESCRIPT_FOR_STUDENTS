@@ -1,0 +1,70 @@
+.Filters {
+  flex: 0 0 10.25rem;
+  height: 100%;
+  margin-right: 8rem;
+}
+
+.Group {
+  margin-bottom: 2rem;
+  &__label {
+    display: flex;
+    align-items: center;
+    color: var(--color-grey-3);
+    font-family: var(--font-lato), sans-serif;
+    cursor: pointer;
+
+    &:not(:last-child) {
+      margin-bottom: 0.3rem;
+    }
+
+    input[type='checkbox'] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 1rem;
+      height: 1rem;
+      border-radius: var(--border-radius-half);
+      background-color: var(--color-danger-light);
+      cursor: pointer;
+      position: relative;
+      flex: none;
+      margin-right: 0.5rem;
+      transition: all 0.2s ease;
+
+      &:checked {
+        background-color: var(--color-danger);
+      }
+
+      &:checked::after {
+        content: '';
+        position: absolute;
+        top: 2px;
+        left: 6px;
+        width: 4px;
+        height: 9px;
+        border: solid white;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+      }
+    }
+
+    &--brand {
+      input[type='checkbox'] {
+        background-color: #ddd6ff;
+
+        &:checked {
+          background-color: var(--color-info);
+        }
+      }
+    }
+
+    &--rating {
+      input[type='checkbox'] {
+        background-color: var(--color-secondary-light);
+
+        &:checked {
+          background-color: var(--color-secondary);
+        }
+      }
+    }
+  }
+}

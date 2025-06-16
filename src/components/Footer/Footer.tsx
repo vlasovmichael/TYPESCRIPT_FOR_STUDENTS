@@ -47,7 +47,7 @@ export default function Footer() {
             )}
           >
             {footerData.map((column) => (
-              <div key={column.title}>
+              <div key={column.id}>
                 <div
                   className={classNames(styles.Footer__subtitle, 'subtitle')}
                 >
@@ -55,7 +55,7 @@ export default function Footer() {
                 </div>
                 <ul>
                   {column.links.map((link) => (
-                    <li key={link.href}>
+                    <li key={link.text}>
                       <a
                         href={link.href}
                         className="text-sm text-gray-600 hover:underline"

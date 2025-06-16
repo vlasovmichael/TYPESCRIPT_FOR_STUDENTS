@@ -5,6 +5,7 @@ import Slider from 'react-slick';
 import { useParams } from 'next/navigation';
 import getComponentByVariant from './variants/SliderVariants';
 import { SliderWithPaginationProps } from '@/types/SliderTypes';
+import Image from 'next/image';
 import { Skeleton } from './Skeleton';
 
 import classNames from 'classnames';
@@ -99,21 +100,24 @@ export const SliderItem = ({
 
   return (
     <div className={classNames(styles[`Slider--${variant}`])}>
-      {/* {isVertical && (
+      {isVertical && (
         <div className="w-[100px]">
           <Slider {...thumbSettings} ref={thumbSliderRef}>
             {currentProduct.imageSet.map((img, i) => (
               <div key={currentProduct.id}>
-                <img
+                <Image
                   src={img}
                   alt={`Thumb ${i}`}
                   className="w-full rounded cursor-pointer"
+                  width={600}
+                  height={600}
+                  priority
                 />
               </div>
             ))}
           </Slider>
         </div>
-      )} */}
+      )}
 
       <Slider {...settings} ref={mainSliderRef}>
         {slides.map(({ product }) => (

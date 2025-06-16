@@ -1,5 +1,5 @@
 {
-    "featuredProducts": "Featured Products",
+    "Products": "Products",
     "emptyCart": "Your cart is empty",
     "navBarHome": "Home",
     "navBarCatalog": "Products",
@@ -70,5 +70,10 @@
         "otherTitle": "50% Discount Of All Products",
         "otherSubTitle": "Other Tab",
         "DiscountTitle": "Discount Item"
-    }
+    },
+    "CartSubtotal": "Subtotal",
+    "CartTotal": "Total",
+    "CartShipping": "Shipping",
+    "CartCheckOut": "Proceed to checkout",
+    "CartClear": "Clear cart"
 }

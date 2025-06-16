@@ -1,5 +1,5 @@
 {
-    "featuredProducts": "Polecane produkty",
+    "Products": "Produkty",
     "emptyCart": "Twój koszyk jest pusty",
     "navBarHome": "Dom",
     "navBarCatalog": "Produkty",
@@ -70,5 +70,10 @@
         "otherTitle": "50% zniżki na wszystkie produkty",
         "otherSubTitle": "Inne zakładki",
         "DiscountTitle": "Przedmiot przeceniony"
-    }
+    },
+    "CartSubtotal": "Podsumowanie",
+    "CartTotal": "Całkowity",
+    "CartShipping": "Wysyłka",
+    "CartCheckOut": "Przejdź do kasy",
+    "CartClear": "Wyczyść koszyk"
 }
