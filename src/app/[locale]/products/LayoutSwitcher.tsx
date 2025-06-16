@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslations } from 'next-intl';
 import GridIcon from '@/components/icons/GridIcon';
 import ListIcon from '@/components/icons/ListIcon';
 import styles from './styles/LayoutSwitcher.module.scss';
@@ -11,8 +12,13 @@ interface Props {
 }
 
 const LayoutSwitcher: React.FC<Props> = ({ layout, setLayout }) => {
+  const t = useTranslations();
+
   return (
     <div className={styles.LayoutSwitcher}>
+      <span className={styles.LayoutSwitcher__text}>
+        {t('LayoutSwitcherView')}
+      </span>
       <button
         className={`${styles.btn} ${layout === 'grid' ? styles.active : ''}`}
         onClick={() => setLayout('grid')}

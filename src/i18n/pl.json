@@ -1,5 +1,6 @@
 {
     "Products": "Produkty",
+    "featuredProducts": "Polecane produkty",
     "emptyCart": "Twój koszyk jest pusty",
     "navBarHome": "Dom",
     "navBarCatalog": "Produkty",
@@ -75,5 +76,13 @@
     "CartTotal": "Całkowity",
     "CartShipping": "Wysyłka",
     "CartCheckOut": "Przejdź do kasy",
-    "CartClear": "Wyczyść koszyk"
+    "CartClear": "Wyczyść koszyk",
+    "LayoutSwitcherView": "Pogląd",
+    "CustomSelectPage": "Na stronę",
+    "CustomSelectSort": "Sortuj według",
+    "noProductsFound": "Nie znaleziono produktów",
+    "Sorting": {
+        "highToLow": "Cena: Wysoka → Niska",
+        "lowToHigh": "Cena: Niska ← Wysoka"
+    }
 }

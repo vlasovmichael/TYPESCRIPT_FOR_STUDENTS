@@ -1,0 +1,47 @@
+.Pagination {
+  display: flex;
+  margin-top: 2rem;
+  justify-content: center;
+  align-items: center;
+
+  &__page {
+    width: 2rem;
+    height: 2rem;
+    color: var(--color-black);
+    border-radius: var(--border-radius-half);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.1s ease;
+
+    &:not(:last-child) {
+      margin-right: 0.1rem;
+    }
+
+    &:hover {
+      background-color: var(--color-primary-dark);
+      color: var(--color-white);
+    }
+  }
+
+  &__button {
+    width: 2rem;
+    height: 2rem;
+    cursor: pointer;
+    color: var(--color-black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .active {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+  }
+
+  .disabled {
+    pointer-events: none;
+    opacity: 0.5;
+  }
+}

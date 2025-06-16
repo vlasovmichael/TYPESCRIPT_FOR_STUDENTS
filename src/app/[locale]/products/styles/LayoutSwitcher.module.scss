@@ -1,5 +1,6 @@
 .LayoutSwitcher {
   display: flex;
+  align-items: center;
   gap: 0.5rem;
 
   .btn {
@@ -15,5 +16,11 @@
       fill: var(--color-primary);
       stroke: var(--color-primary);
     }
+  }
+
+  &__text {
+    color: var(--color-grey-3);
+    font-family: var(--font-lato), sans-serif;
+    margin-right: 1rem;
   }
 }

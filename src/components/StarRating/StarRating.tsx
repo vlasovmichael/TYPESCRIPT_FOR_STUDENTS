@@ -11,7 +11,7 @@ const StarRating = ({ value, max = 5 }: StarRatingProps) => {
   const emptyStars = max - fullStars;
 
   return (
-    <div className="flex text-yellow-500">
+    <div className="flex">
       {[...Array(fullStars)].map((_, i) => (
         <StarIconFull key={`full-${i}`} />
       ))}

@@ -10,7 +10,6 @@ import { Product } from '@/types/SliderTypes';
 import { PhotoProvider, PhotoView } from 'react-photo-view';
 
 import classNames from 'classnames';
-import 'react-photo-view/dist/react-photo-view.css';
 import styles from './styles/SliderDefault.module.scss';
 
 import CartIcon from '@/components/icons/CartIcon';
@@ -35,8 +34,11 @@ const SliderDefault = ({ product }: { product: Product }) => {
       <div className={styles['Slider--default__item']}>
         <div className={styles['Slider--default__image']}>
           <div className={styles['Slider--default__icons']}>
-            <button className={styles['Slider--default__button']}>
-              <CartIcon onClick={handleAdd} className="" />
+            <button
+              onClick={handleAdd}
+              className={styles['Slider--default__button']}
+            >
+              <CartIcon className="" />
             </button>
             <button className={styles['Slider--default__button']}>
               <FavouriteIcon />

@@ -1,5 +1,6 @@
 {
     "Products": "Products",
+    "featuredProducts": "Featured Products",
     "emptyCart": "Your cart is empty",
     "navBarHome": "Home",
     "navBarCatalog": "Products",
@@ -75,5 +76,13 @@
     "CartTotal": "Total",
     "CartShipping": "Shipping",
     "CartCheckOut": "Proceed to checkout",
-    "CartClear": "Clear cart"
+    "CartClear": "Clear cart",
+    "LayoutSwitcherView": "View",
+    "CustomSelectPage": "Per Page",
+    "CustomSelectSort": "Sort By",
+    "noProductsFound": "No Products Found",
+    "Sorting": {
+        "highToLow": "Price: High → Low",
+        "lowToHigh": "Price: Low ← High"
+    }
 }

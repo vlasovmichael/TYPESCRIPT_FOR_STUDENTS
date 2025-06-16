@@ -1,0 +1,15 @@
+.CustomSelect {
+  display: flex;
+
+  &__item {
+    display: flex;
+    align-items: center;
+    margin-right: 3rem;
+  }
+
+  &__text {
+    color: var(--color-grey-3);
+    font-family: var(--font-lato), sans-serif;
+    margin-right: 1rem;
+  }
+}

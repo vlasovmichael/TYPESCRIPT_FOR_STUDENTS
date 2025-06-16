@@ -1,4 +1,5 @@
 // app/layout.tsx
+import 'react-photo-view/dist/react-photo-view.css';
 import './globals.css';
 
 import { Josefin_Sans, Lato } from 'next/font/google';

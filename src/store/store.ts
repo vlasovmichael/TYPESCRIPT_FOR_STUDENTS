@@ -12,12 +12,14 @@ import {
 } from 'redux-persist';
 import storage from 'redux-persist/lib/storage';
 
+import paginationSlice from './slices/paginationSlice';
 import currencyReducer from './slices/currencySlice';
 import searchReducer from './slices/searchSlice';
 import layoutReducer from './slices/layoutSlice';
 import cartReducer from './slices/cartSlice';
 
 const rootReducer = combineReducers({
+  pagination: paginationSlice,
   currency: currencyReducer,
   search: searchReducer,
   layout: layoutReducer,
@@ -27,7 +29,7 @@ const rootReducer = combineReducers({
 const persistConfig = {
   key: 'root',
   storage,
-  whitelist: ['currency', 'cart', 'layout'],
+  whitelist: ['currency', 'cart', 'layout', 'pagination'],
 };
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);
