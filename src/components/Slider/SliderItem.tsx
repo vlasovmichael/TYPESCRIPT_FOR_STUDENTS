@@ -62,7 +62,7 @@ export const SliderItem = ({
   }
 
   const settings = {
-    dots: true,
+    dots: !isVertical,
     infinite: isVertical,
     speed: 500,
     fade: isVertical,
@@ -79,7 +79,7 @@ export const SliderItem = ({
     focusOnSelect: true,
     infinite: true,
     slidesToShow: 3,
-    slidesToScroll: 1,
+    slidesToScroll: slidesPerView,
     asNavFor: nav1 ?? undefined,
     beforeChange: (_old: number, newIndex: number) => {
       setCurrentImageIndex(newIndex);
@@ -101,7 +101,7 @@ export const SliderItem = ({
   return (
     <div className={classNames(styles[`Slider--${variant}`])}>
       {isVertical && (
-        <div className="w-[100px]">
+        <div className={styles.SliderThumbs}>
           <Slider {...thumbSettings} ref={thumbSliderRef}>
             {currentProduct.imageSet.map((img, i) => (
               <div key={currentProduct.id}>
@@ -109,8 +109,8 @@ export const SliderItem = ({
                   src={img}
                   alt={`Thumb ${i}`}
                   className="w-full rounded cursor-pointer"
-                  width={600}
-                  height={600}
+                  width={192}
+                  height={136}
                   priority
                 />
               </div>

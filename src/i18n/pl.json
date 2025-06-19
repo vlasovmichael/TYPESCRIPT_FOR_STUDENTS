@@ -72,17 +72,18 @@
         "otherSubTitle": "Inne zakładki",
         "DiscountTitle": "Przedmiot przeceniony"
     },
-    "CartSubtotal": "Podsumowanie",
-    "CartTotal": "Całkowity",
-    "CartShipping": "Wysyłka",
+    "CartSubtotal": "Koszt produktów",
+    "CartTotal": "Koszt całkowity",
+    "CartShipping": "Koszt wysyłki",
     "CartCheckOut": "Przejdź do kasy",
     "CartClear": "Wyczyść koszyk",
-    "LayoutSwitcherView": "Pogląd",
+    "LayoutSwitcherView": "Widok",
     "CustomSelectPage": "Na stronę",
     "CustomSelectSort": "Sortuj według",
     "noProductsFound": "Nie znaleziono produktów",
     "Sorting": {
         "highToLow": "Cena: Wysoka → Niska",
         "lowToHigh": "Cena: Niska ← Wysoka"
-    }
+    },
+    "ResetFilters": "Zresetuj filtry"
 }

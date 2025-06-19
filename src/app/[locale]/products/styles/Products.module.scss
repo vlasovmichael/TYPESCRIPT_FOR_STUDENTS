@@ -1,3 +1,7 @@
+.ProductsMain {
+  margin-bottom: 6rem;
+}
+
 .Products {
   display: flex;
 
@@ -27,6 +31,7 @@
 
       .Products__content {
         width: 100%;
+        height: auto;
       }
 
       .Products__image {

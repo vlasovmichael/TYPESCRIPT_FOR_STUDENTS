@@ -304,7 +304,7 @@ export const ProductDescription = [
     content: (
       <>
         <div className="Tabs__subtitle subtitle">Video</div>
-        <div className="aspect-w-16 aspect-h-9">
+        <div className="h-96">
           <iframe
             src="https://www.youtube.com/embed/C4sAzkqrRQ0"
             title="YouTube video player"

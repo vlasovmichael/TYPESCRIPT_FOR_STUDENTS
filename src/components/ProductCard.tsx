@@ -13,13 +13,14 @@ import ZoomIcon from '@/components/icons/ZoomIcon';
 import { PhotoProvider, PhotoView } from 'react-photo-view';
 import { useDispatch } from 'react-redux';
 import { addToCart } from '@/store/slices/cartSlice';
-
+import { useProducts } from '@/hooks/useProducts';
 import styles from '@/app/[locale]/products/styles/Products.module.scss';
-import classNames from 'classnames';
 
 export default function ProductCard({ product }: { product: Product }) {
   const locale = useLocale();
   const dispatch = useDispatch();
+  const { loading } = useProducts();
+
   const { id, name, price, imageSet } = product;
 
   const handleAddToCart = () => {
@@ -33,12 +34,18 @@ export default function ProductCard({ product }: { product: Product }) {
           href={`/${locale}/product/${product.id}`}
           className={styles.Products__image}
         >
+          {/* {loading ? (
+            <div>loading</div>
+          ) : (
+            
+          )} */}
           <Image
             src={getSafeImageUrl(product.imageSet[0]) || product.thumbnail}
             className={styles.Products__img}
             alt={product.name}
             width={288}
             height={200}
+            loading="lazy"
           />
         </Link>
         <div className={styles.Products__content}>

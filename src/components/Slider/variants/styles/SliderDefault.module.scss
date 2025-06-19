@@ -1,4 +1,4 @@
-@import 'LinkSuccess';
+@use 'LinkSuccess';
 
 .Slider--default {
   opacity: 0;
@@ -119,6 +119,6 @@
   }
 
   &__link {
-    @include btn-success;
+    @include LinkSuccess.btn-success;
   }
 }

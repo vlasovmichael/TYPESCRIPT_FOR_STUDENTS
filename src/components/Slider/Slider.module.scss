@@ -58,6 +58,40 @@
     }
   }
 
-  &--destroyed {
+  &--vertical {
+    display: flex;
+
+    :global(.slick-slider) {
+      width: 100%;
+      max-width: 33rem;
+    }
+
+    :global(.slick-list) {
+      height: 100%;
+    }
+
+    :global(.slick-track) {
+      height: 100%;
+    }
+
+    :global(.slick-track > div > div) {
+      height: 100%;
+    }
+
+    :global(.slick-track > div > div > div) {
+      height: 100%;
+    }
+
+    :global(.slick-track > div > div > div img) {
+      height: 100%;
+      object-fit: cover;
+      cursor: pointer;
+      border-radius: var(--border-radius);
+    }
   }
+}
+
+.SliderThumbs {
+  flex: 0 0 12rem;
+  margin-right: 1.5rem;
 }

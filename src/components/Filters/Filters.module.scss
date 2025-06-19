@@ -5,7 +5,8 @@
 }
 
 .Group {
-  margin-bottom: 2rem;
+  margin-bottom: 3rem;
+
   &__label {
     display: flex;
     align-items: center;
@@ -14,7 +15,7 @@
     cursor: pointer;
 
     &:not(:last-child) {
-      margin-bottom: 0.3rem;
+      margin-bottom: 1.04rem;
     }
 
     input[type='checkbox'] {
@@ -37,13 +38,11 @@
       &:checked::after {
         content: '';
         position: absolute;
-        top: 2px;
-        left: 6px;
-        width: 4px;
-        height: 9px;
-        border: solid white;
-        border-width: 0 2px 2px 0;
-        transform: rotate(45deg);
+        top: 0.25rem;
+        left: 0.188rem;
+        width: 0.625rem;
+        height: 0.438rem;
+        background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAiIGhlaWdodD0iOCIgdmlld0JveD0iMCAwIDEwIDgiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik05LjQ3Mjk3IDAuODA2NTc0QzkuNDExIDAuNzQ0MDg4IDkuMzM3MjYgMC42OTQ0OTIgOS4yNTYwMiAwLjY2MDY0NkM5LjE3NDc5IDAuNjI2OCA5LjA4NzY1IDAuNjA5Mzc1IDguOTk5NjQgMC42MDkzNzVDOC45MTE2MyAwLjYwOTM3NSA4LjgyNDUgMC42MjY4IDguNzQzMjYgMC42NjA2NDZDOC42NjIwMiAwLjY5NDQ5MiA4LjU4ODI4IDAuNzQ0MDg4IDguNTI2MzEgMC44MDY1NzRMMy41NTk2NCA1Ljc3OTkxTDEuNDcyOTcgMy42ODY1N0MxLjQwODYzIDMuNjI0NDEgMS4zMzI2NyAzLjU3NTU0IDEuMjQ5NDMgMy41NDI3NEMxLjE2NjE5IDMuNTA5OTMgMS4wNzczMSAzLjQ5Mzg1IDAuOTg3ODU2IDMuNDk1MzlDMC44OTg0MDIgMy40OTY5NCAwLjgxMDEyOSAzLjUxNjA5IDAuNzI4MDc3IDMuNTUxNzZDMC42NDYwMjUgMy41ODc0MiAwLjU3MTggMy42Mzg4OSAwLjUwOTY0MSAzLjcwMzI0QzAuNDQ3NDgyIDMuNzY3NTkgMC4zOTg2MDYgMy44NDM1NSAwLjM2NTgwMyAzLjkyNjc5QzAuMzMzMDAxIDQuMDEwMDIgMC4zMTY5MTQgNC4wOTg5MSAwLjMxODQ2MSA0LjE4ODM2QzAuMzIwMDA5IDQuMjc3ODEgMC4zMzkxNjEgNC4zNjYwOSAwLjM3NDgyMyA0LjQ0ODE0QzAuNDEwNDg1IDQuNTMwMTkgMC40NjE5NiA0LjYwNDQxIDAuNTI2MzA4IDQuNjY2NTdMMy4wODYzMSA3LjIyNjU3QzMuMTQ4MjggNy4yODkwNiAzLjIyMjAyIDcuMzM4NjYgMy4zMDMyNiA3LjM3MjVDMy4zODQ1IDcuNDA2MzUgMy40NzE2MyA3LjQyMzc3IDMuNTU5NjQgNy40MjM3N0MzLjY0NzY1IDcuNDIzNzcgMy43MzQ3OSA3LjQwNjM1IDMuODE2MDMgNy4zNzI1QzMuODk3MjYgNy4zMzg2NiAzLjk3MSA3LjI4OTA2IDQuMDMyOTcgNy4yMjY1N0w5LjQ3Mjk3IDEuNzg2NTdDOS41NDA2NCAxLjcyNDE1IDkuNTk0NjUgMS42NDgzOCA5LjYzMTU5IDEuNTY0MDRDOS42Njg1MiAxLjQ3OTcxIDkuNjg3NiAxLjM4ODY0IDkuNjg3NiAxLjI5NjU3QzkuNjg3NiAxLjIwNDUxIDkuNjY4NTIgMS4xMTM0NCA5LjYzMTU5IDEuMDI5MUM5LjU5NDY1IDAuOTQ0NzcgOS41NDA2NCAwLjg2OTAwMiA5LjQ3Mjk3IDAuODA2NTc0WiIgZmlsbD0id2hpdGUiLz4KPC9zdmc+Cg==');
       }
     }
 
@@ -66,5 +65,25 @@
         }
       }
     }
+  }
+
+  &__subtitle {
+    display: inline-block;
+    font-size: 1.25rem;
+    position: relative;
+    margin-bottom: 1.4rem;
+
+    &:after {
+      content: '';
+      display: block;
+      border-bottom: 1px solid var(--color-black);
+      padding-bottom: 0.4rem;
+    }
+  }
+
+  &__reset {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    width: 100%;
   }
 }

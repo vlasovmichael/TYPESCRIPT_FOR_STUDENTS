@@ -13,7 +13,9 @@ import { ProductDescription } from '@/lib/data';
 import { Product } from '@/types/SliderTypes';
 import { useDispatch } from 'react-redux';
 import { addToCart } from '@/store/slices/cartSlice';
+import Spinner from '@/components/Spinner/Spinner';
 import styles from './ProductItem.module.scss';
+import classNames from 'classnames';
 
 type Props = {
   product: Product;
@@ -42,7 +44,11 @@ export const ProductPage = ({ params }: Props) => {
   };
 
   if (loading) {
-    return <p className="text-center">Loading...</p>;
+    return (
+      <div className="flex items-center justify-center h-150">
+        <Spinner />
+      </div>
+    );
   }
   if (error) return <p>Something went wrong</p>;
   if (!product) return notFound();
@@ -57,38 +63,53 @@ export const ProductPage = ({ params }: Props) => {
   return (
     <div className={styles.ProductItem}>
       <div className="container mx-auto">
-        <div>
+        <div className={styles.ProductItem__sliders}>
           <SliderWithPagination
             items={[product]}
             loading={loading}
             variant="vertical"
           />
-          <h1 className="text-2xl font-bold">{product.name}</h1>
-          <p className="text-pink-600 text-xl">
-            <CurrencyPrice price={product.price} />
-          </p>
-          <p className="text-pink-600 text-xl">
-            <CurrencyPrice price={product.wasPrice} />
-          </p>
-          <p className="mt-4">{product.description}</p>
-          <StarRating value={product.rating.value} />
-          <button onClick={handleAdd} className="btn">
-            {t('addToCart')}
-          </button>
+          <div className={styles.ProductItem__main}>
+            <h3 className={styles.ProductItem__title}>{product.name}</h3>
+            <div className={styles.ProductItem__rating}>
+              <StarRating value={product.rating.value} />
+            </div>
+            <div className={styles.ProductItem__prices}>
+              <span className={styles.ProductItem__price}>
+                <CurrencyPrice price={product.price} />
+              </span>
+              <span className={styles.ProductItem__price_old}>
+                <CurrencyPrice price={product.wasPrice} />
+              </span>
+            </div>
+            <p className={styles.ProductItem__description}>
+              {product.description}
+            </p>
+            <button
+              onClick={handleAdd}
+              className={classNames(styles.ProductItem__button, 'btn')}
+            >
+              {t('addToCart')}
+            </button>
+          </div>
         </div>
-        <section>
+      </div>
+      <section className={styles.TabsSection}>
+        <div className="container mx-auto">
           <Tabs tabs={ProductDescription} />
-        </section>
-        <section>
-          <h2>{t('relatedProducts')}</h2>
+        </div>
+      </section>
+      <section className={styles.RelatedSection}>
+        <div className="container mx-auto">
+          <h3>{t('relatedProducts')}</h3>
           <SliderWithPagination
             items={productsToRender}
             loading={loading}
             variant="default"
             useSlider={false}
           />
-        </section>
-      </div>
+        </div>
+      </section>
     </div>
   );
 };

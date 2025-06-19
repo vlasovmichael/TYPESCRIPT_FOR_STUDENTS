@@ -84,5 +84,6 @@
     "Sorting": {
         "highToLow": "Price: High → Low",
         "lowToHigh": "Price: Low ← High"
-    }
+    },
+    "ResetFilters": "Reset Filters"
 }

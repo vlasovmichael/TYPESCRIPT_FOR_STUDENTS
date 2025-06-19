@@ -1,2 +1,109 @@
+@use '../../../../styles/tabs.module.scss';
+
 .ProductItem {
+  &__sliders {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6rem;
+  }
+
+  &__main {
+    max-width: 25.813rem;
+    margin-top: 2.7rem;
+  }
+
+  &__title {
+    margin-bottom: 0.5rem;
+  }
+
+  &__rating {
+    margin-bottom: 1.7rem;
+
+    svg {
+      margin-right: 0.6rem;
+    }
+  }
+
+  &__prices {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.5rem;
+  }
+
+  &__price {
+    color: var(--color-black);
+    margin-right: 1rem;
+  }
+
+  &__price_old {
+    color: var(--color-primary);
+    text-decoration: line-through;
+    font-size: 0.875rem;
+  }
+
+  &__description {
+    font-family: var(--font-lato), sans-serif;
+    color: #a9acc6;
+    margin-bottom: 4.5rem;
+  }
+}
+
+.TabsSection {
+  margin: 6rem 0;
+  background-color: var(--color-grey-1);
+  padding: 6rem 0;
+
+  :global(.Tabs__header) {
+    margin-bottom: 3.2rem;
+    justify-content: flex-start;
+  }
+
+  :global(.Tabs__header button) {
+    font-size: 1.625rem;
+    font-weight: 700;
+    border-bottom: 1px solid transparent;
+  }
+
+  :global(.Tabs__header button:not(:last-child)) {
+    margin-right: 4.5rem;
+  }
+
+  :global(.Tabs__header button.is-active) {
+    color: var(--color-black);
+    border-bottom: 1px solid var(--color-black);
+  }
+
+  :global(.Tabs__subtitle) {
+    color: var(--color-black);
+  }
+
+  :global(.Tabs__content p) {
+    color: var(--color-grey-3);
+    font-family: var(--font-lato), sans-serif;
+    margin-bottom: 2.2rem;
+  }
+
+  :global(.Tabs__content ul) {
+    color: var(--color-grey-3);
+    font-family: var(--font-lato), sans-serif;
+    margin-bottom: 1.5rem;
+  }
+
+  :global(.Tabs__content ul li) {
+    font-family: var(--font-lato), sans-serif;
+    color: var(--color-grey-3);
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+  }
+
+  :global(.Tabs__content ul li svg) {
+    stroke: currentColor;
+    margin-right: 1rem;
+    flex: none;
+  }
+}
+
+.RelatedSection {
+  margin-bottom: 6rem;
 }

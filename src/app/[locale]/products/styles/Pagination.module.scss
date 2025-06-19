@@ -20,7 +20,7 @@
     }
 
     &:hover {
-      background-color: var(--color-primary-dark);
+      background-color: var(--color-primary);
       color: var(--color-white);
     }
   }
@@ -36,12 +36,17 @@
   }
 
   .active {
-    background-color: var(--color-primary);
+    background-color: var(--color-primary-light);
     color: var(--color-white);
+    cursor: default;
   }
 
   .disabled {
     pointer-events: none;
     opacity: 0.5;
+  }
+
+  .ellipsis {
+    pointer-events: none;
   }
 }

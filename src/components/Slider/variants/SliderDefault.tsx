@@ -1,23 +1,17 @@
 import Image from 'next/image';
 import { getSafeImageUrl } from '@/lib/utils';
 import { CurrencyPrice } from '@/components/CurrencyPrice';
-
 import Link from 'next/link';
 import { useLocaleAndTranslations } from '@/hooks/useLocaleAndTranslations';
-
 import { Product } from '@/types/SliderTypes';
-
 import { PhotoProvider, PhotoView } from 'react-photo-view';
-
-import classNames from 'classnames';
-import styles from './styles/SliderDefault.module.scss';
-
 import CartIcon from '@/components/icons/CartIcon';
 import FavouriteIcon from '@/components/icons/FavouriteIcon';
 import ZoomIcon from '@/components/icons/ZoomIcon';
-
 import { useDispatch } from 'react-redux';
 import { addToCart } from '@/store/slices/cartSlice';
+import classNames from 'classnames';
+import styles from './styles/SliderDefault.module.scss';
 
 const SliderDefault = ({ product }: { product: Product }) => {
   const { locale, t } = useLocaleAndTranslations();

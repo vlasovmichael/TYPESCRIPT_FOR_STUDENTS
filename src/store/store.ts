@@ -14,6 +14,7 @@ import storage from 'redux-persist/lib/storage';
 
 import paginationSlice from './slices/paginationSlice';
 import currencyReducer from './slices/currencySlice';
+import filtersReducer from './slices/filtersSlice';
 import searchReducer from './slices/searchSlice';
 import layoutReducer from './slices/layoutSlice';
 import cartReducer from './slices/cartSlice';
@@ -21,6 +22,7 @@ import cartReducer from './slices/cartSlice';
 const rootReducer = combineReducers({
   pagination: paginationSlice,
   currency: currencyReducer,
+  filters: filtersReducer,
   search: searchReducer,
   layout: layoutReducer,
   cart: cartReducer,
@@ -29,7 +31,7 @@ const rootReducer = combineReducers({
 const persistConfig = {
   key: 'root',
   storage,
-  whitelist: ['currency', 'cart', 'layout', 'pagination'],
+  whitelist: ['currency', 'cart', 'layout', 'pagination', 'filters'],
 };
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);
