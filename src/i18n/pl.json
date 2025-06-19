@@ -82,6 +82,7 @@
     "CustomSelectSort": "Sortuj według",
     "noProductsFound": "Nie znaleziono produktów",
     "Sorting": {
+        "defaultSorting": "Sortowanie domyślne",
         "highToLow": "Cena: Wysoka → Niska",
         "lowToHigh": "Cena: Niska ← Wysoka"
     },

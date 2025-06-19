@@ -18,6 +18,7 @@ import filtersReducer from './slices/filtersSlice';
 import searchReducer from './slices/searchSlice';
 import layoutReducer from './slices/layoutSlice';
 import cartReducer from './slices/cartSlice';
+import sortSlice from './slices/sortSlice';
 
 const rootReducer = combineReducers({
   pagination: paginationSlice,
@@ -25,13 +26,14 @@ const rootReducer = combineReducers({
   filters: filtersReducer,
   search: searchReducer,
   layout: layoutReducer,
+  sorting: sortSlice,
   cart: cartReducer,
 });
 
 const persistConfig = {
   key: 'root',
   storage,
-  whitelist: ['currency', 'cart', 'layout', 'pagination', 'filters'],
+  whitelist: ['currency', 'cart', 'layout', 'pagination', 'filters', 'sorting'],
 };
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);

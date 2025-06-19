@@ -3,7 +3,7 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
 type PriceRange = [number, number];
 
-type FiltersState = {
+export type FiltersState = {
   brand: string[];
   category: string[];
   discount: string[];

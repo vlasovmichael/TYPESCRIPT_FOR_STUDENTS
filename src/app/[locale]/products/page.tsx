@@ -10,10 +10,12 @@ import LayoutSwitcher from './LayoutSwitcher';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { setLayout } from '@/store/slices/layoutSlice';
 import { setCurrentPage } from '@/store/slices/paginationSlice';
-import { useSyncFiltersWithURL } from '@/hooks/useSyncFiltersWithURL';
+import { useSyncFiltersWithURL } from '@/hooks/useSyncWithURL';
 import { CustomSelect } from './CustomSelect';
 import Pagination from './Pagination';
 import Spinner from '@/components/Spinner/Spinner';
+import { filterProducts } from '@/store/selectors';
+import NoProductsIcon from '@/components/icons/NoProductsIcon';
 import styles from './styles/Products.module.scss';
 import classNames from 'classnames';
 
@@ -27,6 +29,17 @@ export default function ProductsPage() {
   const currentPage = useAppSelector((state) => state.pagination.currentPage);
   const itemsPerPage = useAppSelector((state) => state.pagination.itemsPerPage);
   const filters = useAppSelector((state) => state.filters);
+  const sortOrder = useAppSelector((state) => state.sorting.sortOrder);
+
+  const filteredProducts = filterProducts(products, filters, query, sortOrder);
+
+  const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
+  const safePage = Math.min(currentPage, totalPages || 1);
+  const startIndex = (safePage - 1) * itemsPerPage;
+  const paginatedProducts = filteredProducts.slice(
+    startIndex,
+    startIndex + itemsPerPage,
+  );
 
   useSyncFiltersWithURL();
 
@@ -42,41 +55,6 @@ export default function ProductsPage() {
     );
   }
   if (error) return <p>Something went wrong</p>;
-
-  const filteredProducts = products
-    .filter((p) => p.name.toLowerCase().includes(query))
-    .filter((p) => !filters.brand.length || filters.brand.includes(p.brand))
-    .filter(
-      (p) => !filters.category.length || filters.category.includes(p.category),
-    )
-    .filter(
-      (p) =>
-        filters.rating.length === 0 ||
-        filters.rating.includes(Math.round(p.rating.value)),
-    )
-    .filter(
-      (p) =>
-        !filters.discount.length ||
-        filters.discount.includes(String(p.discountPercentage)),
-    )
-    .filter((p) => {
-      if (!Array.isArray(filters.price) || filters.price.length === 0)
-        return true;
-      return filters.price.some(([minPrice, maxPrice]) => {
-        if (maxPrice == null) {
-          return p.price >= minPrice;
-        }
-        return p.price >= minPrice && p.price <= maxPrice;
-      });
-    });
-
-  const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
-  const safePage = Math.min(currentPage, totalPages || 1);
-  const startIndex = (safePage - 1) * itemsPerPage;
-  const paginatedProducts = filteredProducts.slice(
-    startIndex,
-    startIndex + itemsPerPage,
-  );
 
   return (
     <section className={styles.ProductsMain}>
@@ -113,9 +91,12 @@ export default function ProductsPage() {
               )}
             </div>
           ) : (
-            <div className="text-center text-lg text-gray-500">
-              {t('noProductsFound')}
-              <strong> {query}</strong>
+            <div className={styles.Products__main}>
+              <div className={styles.Products__not_found}>
+                <NoProductsIcon />
+                {t('noProductsFound')}
+                <strong> {query}</strong>
+              </div>
             </div>
           )}
         </div>

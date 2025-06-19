@@ -1,6 +1,6 @@
 // components/Pagination/Pagination.tsx
 import React from 'react';
-import { useSyncFiltersWithURL } from '@/hooks/useSyncFiltersWithURL';
+import { useSyncFiltersWithURL } from '@/hooks/useSyncWithURL';
 import styles from './styles/Pagination.module.scss';
 import classNames from 'classnames';
 
