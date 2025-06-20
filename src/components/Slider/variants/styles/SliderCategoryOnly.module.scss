@@ -1,4 +1,4 @@
-@use 'LinkSuccess';
+@use 'SliderMixins';
 
 .Slider--CategoryOnly {
   &__item {
@@ -63,7 +63,7 @@
   }
 
   &__link {
-    @include LinkSuccess.btn-success;
+    @include SliderMixins.btn-success;
 
     font-size: 0.75rem;
     padding: 0.665rem 1.08rem;

@@ -2,6 +2,14 @@
 import 'react-photo-view/dist/react-photo-view.css';
 import './globals.css';
 
+export const metadata = {
+  title: {
+    default: 'Hekto',
+    template: '%s | Hekto',
+  },
+  description: 'Welcome to Hekto — the best place to shop.',
+};
+
 import { Josefin_Sans, Lato } from 'next/font/google';
 
 const josefinSans = Josefin_Sans({
@@ -20,11 +28,13 @@ const lato = Lato({
 
 export default function RootLayout({
   children,
+  params,
 }: {
   children: React.ReactNode;
+  params: { locale: string };
 }) {
   return (
-    <html className={`${josefinSans.variable} ${lato.variable}`}>
+    <html lang="en" className={`${josefinSans.variable} ${lato.variable}`}>
       <body>{children}</body>
     </html>
   );

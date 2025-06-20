@@ -1,8 +1,4 @@
-export default function GetPriceRanges(
-  min: number,
-  max: number,
-  parts: number,
-) {
+export const getPriceRanges = (min: number, max: number, parts: number) => {
   const rangeSize = Math.floor((max - min) / parts);
   const ranges = [];
 
@@ -18,8 +14,10 @@ export default function GetPriceRanges(
 
   ranges.push({
     label: `${max}+`,
-    value: [max],
+    value: [max, null],
   });
 
   return ranges;
-}
+};
+
+export default getPriceRanges;

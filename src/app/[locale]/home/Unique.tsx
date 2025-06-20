@@ -1,26 +1,33 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { Product } from '@/types/SliderTypes';
 import { useDispatch } from 'react-redux';
 import { addToCart } from '@/store/slices/cartSlice';
 import { CurrencyPrice } from '@/components/CurrencyPrice';
 import Image from 'next/image';
 import UniqueShape from '@/components/icons/UniqueShape';
+import { useProducts } from '@/hooks/useProducts';
+import { filterProductsByCategory } from '@/lib/filterProductsByCategory';
 import classNames from 'classnames';
 import styles from './styles/Unique.module.scss';
 
-export const Unique = ({ products }: { product: Product }) => {
+const AMOUNT_OF_SLIDES = 1;
+
+export const Unique = () => {
+  const { products } = useProducts();
+  const categories = ['Laptops', 'Smartphones', 'Tablets', 'Audio Equipment'];
+  const featuredProducts = filterProductsByCategory(products, categories);
+  const productsToRender = featuredProducts.slice(0, AMOUNT_OF_SLIDES);
   const t = useTranslations();
 
   const dispatch = useDispatch();
   const handleAdd = () => {
-    dispatch(addToCart({ id, name, price, quantity: 1 }));
+    dispatch(addToCart({ id, name, price, imageSet }));
   };
 
-  const product = products[0];
+  const product = productsToRender[0];
   if (!product) return null;
-  const { id, name, price } = products;
+  const { id, name, price, imageSet } = product;
 
   return (
     <section className={styles.Unique}>

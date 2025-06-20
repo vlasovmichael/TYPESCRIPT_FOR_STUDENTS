@@ -5,14 +5,11 @@ import { useParams } from 'next/navigation';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@/store/store';
 import { setCurrency } from '@/store/slices/currencySlice';
-
 import CurrencySelector from '../CurrencySelector';
 import LanguageSelect from '../LanguageSelect';
-
 import CartIcon from '@/components/icons/CartIcon';
 import EmailIcon from '@/components/icons/EmailIcon';
 import PhoneIcon from '@/components/icons/PhoneIcon';
-
 import classNames from 'classnames';
 import styles from './Header.module.scss';
 
@@ -53,9 +50,7 @@ const TopBar = () => {
           <Link className={styles.TopBar__cart} href={`/${locale}/cart`}>
             <CartIcon className="" />
             {totalCount > 0 && (
-              <span className="absolute -top-1 -right-2 bg-red-500 text-white rounded-full px-2 text-xs">
-                {totalCount}
-              </span>
+              <span className={styles.TopBar__count}>{totalCount}</span>
             )}
           </Link>
         </div>

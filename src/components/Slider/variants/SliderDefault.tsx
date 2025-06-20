@@ -20,7 +20,7 @@ const SliderDefault = ({ product }: { product: Product }) => {
   const dispatch = useDispatch();
 
   const handleAdd = () => {
-    dispatch(addToCart({ id, name, price, quantity: 1, imageSet }));
+    dispatch(addToCart({ id, name, price, imageSet }));
   };
 
   return (
@@ -30,15 +30,22 @@ const SliderDefault = ({ product }: { product: Product }) => {
           <div className={styles['Slider--default__icons']}>
             <button
               onClick={handleAdd}
+              aria-label="Cart Icon"
               className={styles['Slider--default__button']}
             >
               <CartIcon className="" />
             </button>
-            <button className={styles['Slider--default__button']}>
+            <button
+              aria-label="Favourite Icon"
+              className={styles['Slider--default__button']}
+            >
               <FavouriteIcon />
             </button>
             <PhotoView src={getSafeImageUrl(product.thumbnail)}>
-              <button className={styles['Slider--default__button']}>
+              <button
+                aria-label="Zoom Icon"
+                className={styles['Slider--default__button']}
+              >
                 <ZoomIcon />
               </button>
             </PhotoView>

@@ -1,14 +1,11 @@
 'use client';
 
 import { useLocaleAndTranslations } from '@/hooks/useLocaleAndTranslations';
-
 import { useProducts } from '@/hooks/useProducts';
 import { filterProductsByCategory } from '@/lib/filterProductsByCategory';
-
 import { SliderWithPagination } from '@/components/Slider/Slider';
-
 import Link from 'next/link';
-
+import { SLIDER_VARIANT_ENUM } from '@/types/SliderTypes';
 import styles from './styles/Hero.module.scss';
 import classNames from 'classnames';
 
@@ -16,9 +13,7 @@ const AMOUNT_OF_SLIDES = 3;
 
 export default function Hero() {
   const { locale, t } = useLocaleAndTranslations();
-
   const { products, loading } = useProducts();
-
   const audioProducts = filterProductsByCategory(products, ['Audio Equipment']);
   const productsToRender = audioProducts.slice(0, AMOUNT_OF_SLIDES);
 
@@ -40,7 +35,7 @@ export default function Hero() {
           <SliderWithPagination
             items={productsToRender}
             loading={loading}
-            variant="imageOnly"
+            variant={SLIDER_VARIANT_ENUM.IMAGE_ONLY}
           />
         </div>
       </div>

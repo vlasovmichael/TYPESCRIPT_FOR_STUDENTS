@@ -52,6 +52,7 @@ export default function ProductCard({ product }: { product: Product }) {
           <header className={styles.Products__header}>
             <Link
               href={`/${locale}/product/${product.id}`}
+              aria-label={product.name}
               className={styles.Products__title}
             >
               <div className={styles.Products__subtitle}>{product.name}</div>
@@ -72,15 +73,22 @@ export default function ProductCard({ product }: { product: Product }) {
           <div className={styles.Products__buttons}>
             <button
               onClick={handleAddToCart}
+              aria-label="Cart Icon"
               className={styles.Products__button}
             >
-              <CartIcon className="" />
+              <CartIcon />
             </button>
-            <button className={styles.Products__button}>
+            <button
+              aria-label="Favourite Icon"
+              className={styles.Products__button}
+            >
               <FavouriteIcon />
             </button>
             <PhotoView src={getSafeImageUrl(product.thumbnail)}>
-              <button className={styles.Products__button}>
+              <button
+                aria-label="Zoom Icon"
+                className={styles.Products__button}
+              >
                 <ZoomIcon />
               </button>
             </PhotoView>

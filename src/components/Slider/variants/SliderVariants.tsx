@@ -3,37 +3,35 @@ import SliderCategoryOnly from './SliderCategoryOnly';
 import SliderDefault from './SliderDefault';
 import SliderDefaultWithOldPrice from './SliderDefaultWithOldPrice';
 import SliderVertical from './SliderVertical';
-
 import { Product } from '@/types/SliderTypes';
-
-type SliderVariant =
-  | 'imageOnly'
-  | 'default'
-  | 'defaultWithOldPrice'
-  | 'categoryOnly'
-  | 'vertical';
+import { SLIDER_VARIANT_ENUM } from '@/types/SliderTypes';
+import SliderDefaultLatest from './SliderDefaultLatest';
 
 const getComponentByVariant = (
-  variant: SliderVariant,
+  variant: SLIDER_VARIANT_ENUM,
   product: Product,
   activeIndex: number = 0,
 ) => {
   switch (variant) {
-    case 'imageOnly':
+    case SLIDER_VARIANT_ENUM.IMAGE_ONLY:
       return <SliderImageOnly product={product} activeIndex={activeIndex} />;
-    case 'categoryOnly':
+    case SLIDER_VARIANT_ENUM.CATEGORY_ONLY:
       return <SliderCategoryOnly product={product} activeIndex={activeIndex} />;
-    case 'default':
+    case SLIDER_VARIANT_ENUM.DEFAULT:
       return <SliderDefault product={product} activeIndex={activeIndex} />;
-    case 'defaultWithOldPrice':
+    case SLIDER_VARIANT_ENUM.DEFAULT_WITH_OLD_PRICE:
       return (
         <SliderDefaultWithOldPrice
           product={product}
           activeIndex={activeIndex}
         />
       );
-    case 'vertical':
+    case SLIDER_VARIANT_ENUM.VERTICAL:
       return <SliderVertical product={product} activeIndex={activeIndex} />;
+    case SLIDER_VARIANT_ENUM.DEFAULT_LATEST:
+      return (
+        <SliderDefaultLatest product={product} activeIndex={activeIndex} />
+      );
     default:
       return <SliderImageOnly product={product} activeIndex={activeIndex} />;
   }

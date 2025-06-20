@@ -33,6 +33,7 @@ const FilterGroup: React.FC<Props> = ({ title, options, name, className }) => {
             <input
               type="checkbox"
               name={name}
+              aria-label="Filter checkbox"
               value={option}
               checked={isChecked}
               onChange={() =>

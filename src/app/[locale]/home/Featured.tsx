@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { useProducts } from '@/hooks/useProducts';
 import { filterProductsByCategory } from '@/lib/filterProductsByCategory';
 import { SliderWithPagination } from '@/components/Slider/Slider';
+import { SLIDER_VARIANT_ENUM } from '@/types/SliderTypes';
 import styles from './styles/Featured.module.scss';
 
 const AMOUNT_OF_SLIDES = 16;
@@ -27,7 +28,7 @@ export const Featured = () => {
           items={productsToRender}
           loading={loading}
           slidesPerView={4}
-          variant="default"
+          variant={SLIDER_VARIANT_ENUM.DEFAULT}
         />
       </div>
     </section>

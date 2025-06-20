@@ -26,7 +26,6 @@ const cartSlice = createSlice({
   initialState,
   reducers: {
     addToCart: (state, action: PayloadAction<Omit<CartItem, 'quantity'>>) => {
-      console.log('Adding to cart:', action.payload); // ✅ Add this
       const existing = state.items.find(
         (item) => item.id === action.payload.id,
       );

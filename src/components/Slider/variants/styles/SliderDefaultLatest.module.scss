@@ -1,0 +1,78 @@
+@use 'SliderMixins';
+
+.Slider--latest {
+  &__item {
+    position: relative;
+    transition: all 0.2s ease;
+
+    &:hover {
+      .Slider--latest__icons {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+  }
+
+  &__image {
+    position: relative;
+  }
+
+  &__icons {
+    @include SliderMixins.icons;
+
+    flex-direction: column;
+    top: auto;
+    bottom: 1rem;
+
+    button {
+      transition: transform 0.3s ease;
+
+      &:not(:last-child) {
+        margin-right: 0;
+        margin-bottom: 1rem;
+      }
+    }
+  }
+
+  &__isSale {
+    position: absolute;
+    top: 0;
+    left: -0.25rem;
+
+    span {
+      color: var(--color-white);
+      font-size: 0.875rem;
+      position: absolute;
+      top: 1.25rem;
+      left: 1.875rem;
+      transform: rotate(-12deg);
+    }
+  }
+
+  &__content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+  }
+
+  &__category {
+    color: var(--color-black);
+  }
+
+  &__image {
+    img {
+      border-radius: var(--border-radius-half);
+    }
+  }
+
+  &__price {
+    color: var(--color-black);
+    margin-right: 1rem;
+  }
+
+  &__price-old {
+    font-size: 0.875rem;
+    color: var(--color-primary);
+  }
+}

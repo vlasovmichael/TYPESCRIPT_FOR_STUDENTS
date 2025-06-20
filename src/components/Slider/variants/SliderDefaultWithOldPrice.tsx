@@ -1,22 +1,17 @@
 import Image from 'next/image';
 import { getSafeImageUrl } from '@/lib/utils';
 import { CurrencyPrice } from '@/components/CurrencyPrice';
-
 import Link from 'next/link';
 import { useLocaleAndTranslations } from '@/hooks/useLocaleAndTranslations';
-
 import { Product } from '@/types/SliderTypes';
-
 import { PhotoProvider, PhotoView } from 'react-photo-view';
-
-import classNames from 'classnames';
 import 'react-photo-view/dist/react-photo-view.css';
-import styles from './styles/SliderDefault.module.scss';
-import oldPriceStyles from './styles/SliderDefaultWithOldPrice.module.scss';
-
 import CartIcon from '@/components/icons/CartIcon';
 import FavouriteIcon from '@/components/icons/FavouriteIcon';
 import ZoomIcon from '@/components/icons/ZoomIcon';
+import classNames from 'classnames';
+import oldPriceStyles from './styles/SliderDefaultWithOldPrice.module.scss';
+import styles from './styles/SliderDefault.module.scss';
 
 const SliderDefaultWithOldPrice = ({ product }: { product: Product }) => {
   const { locale, t } = useLocaleAndTranslations();
@@ -26,14 +21,23 @@ const SliderDefaultWithOldPrice = ({ product }: { product: Product }) => {
       <div className={styles['Slider--default__item']}>
         <div className={styles['Slider--default__image']}>
           <div className={styles['Slider--default__icons']}>
-            <button className={styles['Slider--default__button']}>
+            <button
+              aria-label="Cart Icon"
+              className={styles['Slider--default__button']}
+            >
               <CartIcon className="" />
             </button>
-            <button className={styles['Slider--default__button']}>
+            <button
+              aria-label="Favourite Icon"
+              className={styles['Slider--default__button']}
+            >
               <FavouriteIcon />
             </button>
             <PhotoView src={getSafeImageUrl(product.thumbnail)}>
-              <button className={styles['Slider--default__button']}>
+              <button
+                aria-label="Zoom Icon"
+                className={styles['Slider--default__button']}
+              >
                 <ZoomIcon />
               </button>
             </PhotoView>

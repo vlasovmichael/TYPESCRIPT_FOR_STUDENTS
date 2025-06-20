@@ -56,6 +56,7 @@ export default function Search() {
       />
       <button
         type="submit"
+        aria-label="Search"
         className={classNames(styles.Search__button, 'btn')}
       >
         <SearchIcon className={styles.Search__icon} />

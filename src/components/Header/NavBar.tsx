@@ -29,7 +29,11 @@ const NavBar = () => {
     <nav className={styles.NavBar}>
       <div className="LayoutBox flex justify-between items-center">
         <div className="space-x-4 flex items-center">
-          <Link href={`/${locale}`} className={styles.NavBar__logo}>
+          <Link
+            href={`/${locale}`}
+            aria-label="Site logo"
+            className={styles.NavBar__logo}
+          >
             <LogoIcon />
           </Link>
           {navLinks.map((link) => (

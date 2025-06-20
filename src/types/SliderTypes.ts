@@ -20,15 +20,19 @@ export type Product = {
   activeIndex: number;
 };
 
+export enum SLIDER_VARIANT_ENUM {
+  DEFAULT_WITH_OLD_PRICE = 'defaultWithOldPrice',
+  DEFAULT_LATEST = 'defaultLatest',
+  CATEGORY_ONLY = 'categoryOnly',
+  IMAGE_ONLY = 'imageOnly',
+  VERTICAL = 'vertical',
+  DEFAULT = 'default',
+}
+
 export type SliderWithPaginationProps = {
   items: Product[];
   loading?: boolean;
   slidesPerView?: number;
-  variant?:
-    | 'imageOnly'
-    | 'default'
-    | 'defaultWithOldPrice'
-    | 'categoryOnly'
-    | 'vertical';
+  variant?: SLIDER_VARIANT_ENUM;
   useSlider?: boolean;
 };

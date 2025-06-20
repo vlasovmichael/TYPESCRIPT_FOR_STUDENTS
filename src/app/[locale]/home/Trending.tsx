@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { useProducts } from '@/hooks/useProducts';
 import { filterProductsByCategory } from '@/lib/filterProductsByCategory';
 import { SliderWithPagination } from '@/components/Slider/Slider';
+import { SLIDER_VARIANT_ENUM } from '@/types/SliderTypes';
 import styles from './styles/Trending.module.scss';
 
 const PRODUCTS_SLICE_END = 4;
@@ -30,7 +31,7 @@ export const Trending = () => {
         <SliderWithPagination
           items={productsToRender}
           loading={loading}
-          variant="defaultWithOldPrice"
+          variant={SLIDER_VARIANT_ENUM.DEFAULT_WITH_OLD_PRICE}
           slidesPerView={4}
           useSlider={false}
         />

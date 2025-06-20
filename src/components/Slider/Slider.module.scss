@@ -89,6 +89,28 @@
       border-radius: var(--border-radius);
     }
   }
+
+  &--defaultLatest {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -1rem;
+
+    > div {
+      width: calc(#{100% / 3} - 1rem);
+      margin: 0 0.5rem 1rem;
+    }
+  }
+
+  &--defaultWithOldPrice {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -1rem;
+
+    > div {
+      width: calc(#{100% / 4} - 1rem);
+      margin: 0 0.5rem 1rem;
+    }
+  }
 }
 
 .SliderThumbs {

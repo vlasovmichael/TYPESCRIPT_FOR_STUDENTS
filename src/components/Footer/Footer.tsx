@@ -16,7 +16,11 @@ export default function Footer() {
       <div className={classNames(styles.Footer__top)}>
         <div className="container mx-auto flex">
           <div className={styles.Footer__info}>
-            <Link href={`/${locale}`} className={styles.Footer__logo}>
+            <Link
+              href={`/${locale}`}
+              aria-label="Site logo footer"
+              className={styles.Footer__logo}
+            >
               <LogoIcon />
             </Link>
             <form className={searchStyles.Search}>

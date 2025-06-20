@@ -1,12 +1,11 @@
 'use client';
 
 import React, { useState, useRef, useLayoutEffect } from 'react';
-import Slider from 'react-slick';
 import { useParams } from 'next/navigation';
-import getComponentByVariant from './variants/SliderVariants';
 import { SliderWithPaginationProps } from '@/types/SliderTypes';
+import getComponentByVariant from './variants/SliderVariants';
+import Slider from 'react-slick';
 import Image from 'next/image';
-import { Skeleton } from './Skeleton';
 
 import classNames from 'classnames';
 import '@/styles/slick.scss';
@@ -16,7 +15,6 @@ import styles from './Slider.module.scss';
 export const SliderItem = ({
   items,
   slidesPerView = 1,
-  loading,
   variant,
   useSlider,
 }: SliderWithPaginationProps) => {
@@ -33,6 +31,8 @@ export const SliderItem = ({
   const currentProduct = items.find((p) => p.id === idFromRoute);
 
   const isVertical = variant === 'vertical';
+  const isAutoplay = variant == 'imageOnly';
+  const AUTO_PLAY_SPEED = 5000;
 
   useLayoutEffect(() => {
     if (mainSliderRef.current && thumbSliderRef.current) {
@@ -45,13 +45,7 @@ export const SliderItem = ({
 
   if (!useSlider) {
     return (
-      <div
-        className={classNames(
-          // styles[`Slider--${variant}`],
-          'Slider--destroyed',
-          'grid grid-cols-2 md:grid-cols-4 gap-2',
-        )}
-      >
+      <div className={classNames(styles[`Slider--${variant}`])}>
         {items.map((product) => (
           <div key={product.id}>
             {getComponentByVariant(variant, product, 0)}
@@ -63,8 +57,10 @@ export const SliderItem = ({
 
   const settings = {
     dots: !isVertical,
-    infinite: isVertical,
+    infinite: isVertical || isAutoplay,
     speed: 500,
+    autoplay: isAutoplay,
+    autoplaySpeed: AUTO_PLAY_SPEED,
     fade: isVertical,
     slidesToShow: slidesPerView,
     slidesToScroll: slidesPerView,

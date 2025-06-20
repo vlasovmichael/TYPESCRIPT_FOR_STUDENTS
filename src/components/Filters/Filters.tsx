@@ -1,6 +1,6 @@
 import React from 'react';
 import FilterGroup from './FilterGroup';
-import GetPriceRanges from './getPriceRanges';
+import getPriceRanges from './getPriceRanges';
 import StarRating from '../StarRating/StarRating';
 import Spinner from '@/components/Spinner/Spinner';
 import { useProductData } from '@/hooks/useProductData';
@@ -31,7 +31,7 @@ export const Filters = () => {
   const DISCOUNT_OPTIONS = filters.discountPercentage.values.slice(1, 4);
   const { min, max } = filters.price.values;
   const PRICE_DIVIDED_PARTS = 4;
-  const PRICE_OPTIONS = GetPriceRanges(min, max, PRICE_DIVIDED_PARTS);
+  const PRICE_OPTIONS = getPriceRanges(min, max, PRICE_DIVIDED_PARTS);
 
   return (
     <aside className={styles.Filters}>

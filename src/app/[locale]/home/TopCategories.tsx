@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { useProducts } from '@/hooks/useProducts';
 import { filterProductsByCategory } from '@/lib/filterProductsByCategory';
 import { SliderWithPagination } from '@/components/Slider/Slider';
+import { SLIDER_VARIANT_ENUM } from '@/types/SliderTypes';
 import styles from './styles/TopCategories.module.scss';
 
 const AMOUNT_OF_SLIDES = 12;
@@ -24,7 +25,7 @@ export const TopCategories = () => {
           items={productsToRender}
           loading={loading}
           slidesPerView={4}
-          variant="categoryOnly"
+          variant={SLIDER_VARIANT_ENUM.CATEGORY_ONLY}
         />
       </div>
     </section>
