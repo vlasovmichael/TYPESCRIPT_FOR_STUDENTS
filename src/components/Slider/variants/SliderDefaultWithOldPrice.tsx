@@ -1,15 +1,15 @@
+import Link from 'next/link';
 import Image from 'next/image';
 import { getSafeImageUrl } from '@/lib/utils';
 import { CurrencyPrice } from '@/components/CurrencyPrice';
-import Link from 'next/link';
 import { useLocaleAndTranslations } from '@/hooks/useLocaleAndTranslations';
 import { Product } from '@/types/SliderTypes';
 import { PhotoProvider, PhotoView } from 'react-photo-view';
-import 'react-photo-view/dist/react-photo-view.css';
 import CartIcon from '@/components/icons/CartIcon';
 import FavouriteIcon from '@/components/icons/FavouriteIcon';
 import ZoomIcon from '@/components/icons/ZoomIcon';
 import classNames from 'classnames';
+import 'react-photo-view/dist/react-photo-view.css';
 import oldPriceStyles from './styles/SliderDefaultWithOldPrice.module.scss';
 import styles from './styles/SliderDefault.module.scss';
 

@@ -5,6 +5,7 @@ import { useProducts } from '@/hooks/useProducts';
 import { filterProductsByCategory } from '@/lib/filterProductsByCategory';
 import { SliderWithPagination } from '@/components/Slider/Slider';
 import { SLIDER_VARIANT_ENUM } from '@/types/SliderTypes';
+import { CATEGORIES_ENUM } from '@/types/CategoriesTypes';
 import styles from './styles/Trending.module.scss';
 
 const PRODUCTS_SLICE_END = 4;
@@ -14,10 +15,10 @@ export const Trending = () => {
   const t = useTranslations();
 
   const categories = [
-    'Wearable Technology',
-    'Mobile Phones',
-    'Smart Home Devices',
-    'Gaming Consoles',
+    CATEGORIES_ENUM.WEARABLE_TECHNOLOGY,
+    CATEGORIES_ENUM.MOBILE_PHONES,
+    CATEGORIES_ENUM.SMART_HOME_DEVICES,
+    CATEGORIES_ENUM.GAMING_CONSOLES,
   ];
 
   const featuredProducts = filterProductsByCategory(products, categories);

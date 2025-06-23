@@ -1,6 +1,5 @@
 import Image from 'next/image';
 import { getSafeImageUrl } from '@/lib/utils';
-
 import { Product } from '@/types/SliderTypes';
 
 const SliderImageOnly = ({ product }: { product: Product }) => {

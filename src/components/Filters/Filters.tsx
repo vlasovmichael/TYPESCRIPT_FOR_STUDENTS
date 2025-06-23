@@ -1,18 +1,24 @@
+// Filters.tsx
 import React from 'react';
-import FilterGroup from './FilterGroup';
-import getPriceRanges from './getPriceRanges';
+import { useTranslations } from 'next-intl';
+import getPriceRanges, { PriceOption } from './getPriceRanges';
 import StarRating from '../StarRating/StarRating';
 import Spinner from '@/components/Spinner/Spinner';
 import { useProductData } from '@/hooks/useProductData';
 import { FiltersType } from '@/types/FiltersType';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
-import { setPrice, resetFilters } from '@/store/slices/filtersSlice';
-import { toggleFilter } from '@/store/slices/filtersSlice';
-import { useTranslations } from 'next-intl';
+import {
+  setPrice,
+  resetFilters,
+  toggleFilter,
+} from '@/store/slices/filtersSlice';
+import FilterGroup from './FilterGroup';
+import { FILTER_NAMES } from './FiltersNames';
+import { FILTER_LIMITS } from './FilterLimits';
 import classNames from 'classnames';
 import styles from './Filters.module.scss';
 
-export const Filters = () => {
+export const Filters: React.FC = () => {
   const {
     data: filters,
     loading,
@@ -26,12 +32,32 @@ export const Filters = () => {
   if (loading) return <Spinner />;
   if (error || !filters) return <div>Failed to load filters</div>;
 
-  const BRAND_OPTIONS = filters.brand.values.slice(0, 6);
-  const CATEGORY_OPTIONS = filters.category.values.slice(0, 7);
-  const DISCOUNT_OPTIONS = filters.discountPercentage.values.slice(1, 4);
-  const { min, max } = filters.price.values;
-  const PRICE_DIVIDED_PARTS = 4;
-  const PRICE_OPTIONS = getPriceRanges(min, max, PRICE_DIVIDED_PARTS);
+  const BRAND_OPTIONS = filters.brand.values.slice(
+    0,
+    FILTER_LIMITS.MAX_BRANDS_TO_DISPLAY,
+  );
+  const CATEGORY_OPTIONS = filters.category.values.slice(
+    0,
+    FILTER_LIMITS.MAX_CATEGORIES_TO_DISPLAY,
+  );
+  const DISCOUNT_OPTIONS = filters.discountPercentage.values.slice(
+    FILTER_LIMITS.DISCOUNT_SLICE_START,
+    FILTER_LIMITS.DISCOUNT_SLICE_END,
+  );
+
+  const rawPriceValues = filters.price.values;
+  const minRaw = rawPriceValues.min;
+  const maxRaw = rawPriceValues.max;
+
+  const hasPriceData = minRaw != null && maxRaw != null;
+
+  const PRICE_OPTIONS: PriceOption[] = hasPriceData
+    ? getPriceRanges(
+        minRaw as number,
+        maxRaw as number,
+        FILTER_LIMITS.PRICE_DIVIDED_PARTS,
+      )
+    : [];
 
   return (
     <aside className={styles.Filters}>
@@ -39,23 +65,24 @@ export const Filters = () => {
       <FilterGroup
         title={filters.brand.label}
         options={BRAND_OPTIONS}
-        name="brand"
-        className={'brand'}
+        name={FILTER_NAMES.BRAND}
+        className={FILTER_NAMES.BRAND}
       />
 
       {/* Discount Offer filter */}
       <FilterGroup
         title={filters.discountPercentage.label}
         options={DISCOUNT_OPTIONS.map(String)}
-        name="discount"
+        name={FILTER_NAMES.DISCOUNT}
       />
 
-      {/* Rating filter (single-select but using checkboxes here) */}
+      {/* Rating filter */}
       <div className={styles.Group}>
         <div className={classNames(styles.Group__subtitle, 'subtitle')}>
           {filters.rating.label}
         </div>
         {filters.rating.values
+          .slice()
           .sort((a, b) => b - a)
           .map((rating) => {
             const isChecked = selectedFilters.rating.includes(rating);
@@ -68,12 +95,14 @@ export const Filters = () => {
                 )}
               >
                 <input
-                  type="checkbox"
-                  name="rating"
+                  type={FILTER_NAMES.CHECKBOX}
+                  name={FILTER_NAMES.RATING}
                   value={rating}
                   checked={isChecked}
                   onChange={() =>
-                    dispatch(toggleFilter({ key: 'rating', value: rating }))
+                    dispatch(
+                      toggleFilter({ key: FILTER_NAMES.RATING, value: rating }),
+                    )
                   }
                 />
                 <StarRating value={rating} />
@@ -86,36 +115,49 @@ export const Filters = () => {
       <FilterGroup
         title={filters.category.label}
         options={CATEGORY_OPTIONS}
-        name="category"
+        name={FILTER_NAMES.CATEGORY}
       />
 
       {/* Price filter */}
-      <div className={styles.Group}>
-        <div className={classNames(styles.Group__subtitle, 'subtitle')}>
-          {filters.price.label}
-        </div>
-        {PRICE_OPTIONS.map((option) => {
-          const [min, max] = option.value;
-          const isChecked = selectedFilters.price.some(
-            (range) =>
-              Array.isArray(range) && range[0] === min && range[1] === max,
-          );
+      {hasPriceData ? (
+        <div className={styles.Group}>
+          <div className={classNames(styles.Group__subtitle, 'subtitle')}>
+            {filters.price.label}
+          </div>
+          {PRICE_OPTIONS.map((option) => {
+            const [optMin, optMax] = option.value;
+            const isChecked = selectedFilters.price.some(
+              (range) =>
+                Array.isArray(range) &&
+                range[0] === optMin &&
+                range[1] === optMax,
+            );
+            const labelText =
+              optMax === Infinity ? `${optMin}+` : `${optMin} - ${optMax}`;
 
-          return (
-            <label
-              key={`${min}-${max ?? 'plus'}`}
-              className={styles.Group__label}
-            >
-              <input
-                type="checkbox"
-                checked={isChecked}
-                onChange={() => dispatch(setPrice([min, max]))}
-              />
-              {max == null ? `${min}+` : `${min} - ${max}`}
-            </label>
-          );
-        })}
-      </div>
+            return (
+              <label
+                key={`${optMin}-${optMax === Infinity ? 'plus' : optMax}`}
+                className={styles.Group__label}
+              >
+                <input
+                  type={FILTER_NAMES.CHECKBOX}
+                  checked={isChecked}
+                  onChange={() => dispatch(setPrice([optMin, optMax]))}
+                />
+                {labelText}
+              </label>
+            );
+          })}
+        </div>
+      ) : (
+        <div className={styles.Group}>
+          <div className={classNames(styles.Group__subtitle, 'subtitle')}>
+            {filters.price.label} unavailable
+          </div>
+        </div>
+      )}
+
       <button
         onClick={() => dispatch(resetFilters())}
         className={classNames(styles.Group__reset, 'btn')}

@@ -1,8 +1,11 @@
 // app/layout.tsx
+import { Metadata } from 'next';
 import 'react-photo-view/dist/react-photo-view.css';
+import '@/styles/tabs.css';
+import '@/styles/Button/_Button.scss';
 import './globals.css';
 
-export const metadata = {
+export const metadata: Metadata = {
   title: {
     default: 'Hekto',
     template: '%s | Hekto',
@@ -28,10 +31,8 @@ const lato = Lato({
 
 export default function RootLayout({
   children,
-  params,
 }: {
   children: React.ReactNode;
-  params: { locale: string };
 }) {
   return (
     <html lang="en" className={`${josefinSans.variable} ${lato.variable}`}>

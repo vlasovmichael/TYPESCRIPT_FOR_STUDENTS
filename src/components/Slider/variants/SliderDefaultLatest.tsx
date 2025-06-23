@@ -1,16 +1,16 @@
 import Image from 'next/image';
+import { useDispatch } from 'react-redux';
+import { useTranslations } from 'next-intl';
 import { getSafeImageUrl } from '@/lib/utils';
 import { CurrencyPrice } from '@/components/CurrencyPrice';
-import { useTranslations } from 'next-intl';
+import { addToCart } from '@/store/slices/cartSlice';
 import { Product } from '@/types/SliderTypes';
 import { PhotoProvider, PhotoView } from 'react-photo-view';
-import 'react-photo-view/dist/react-photo-view.css';
 import CartIcon from '@/components/icons/CartIcon';
 import FavouriteIcon from '@/components/icons/FavouriteIcon';
 import ZoomIcon from '@/components/icons/ZoomIcon';
 import SaleIcon from '@/components/icons/SaleIcon';
-import { useDispatch } from 'react-redux';
-import { addToCart } from '@/store/slices/cartSlice';
+import 'react-photo-view/dist/react-photo-view.css';
 import styles from './styles/SliderDefaultLatest.module.scss';
 
 const SliderDefaultLatest = ({ product }: { product: Product }) => {

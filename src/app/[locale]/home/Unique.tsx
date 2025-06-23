@@ -8,6 +8,7 @@ import Image from 'next/image';
 import UniqueShape from '@/components/icons/UniqueShape';
 import { useProducts } from '@/hooks/useProducts';
 import { filterProductsByCategory } from '@/lib/filterProductsByCategory';
+import { CATEGORIES_ENUM } from '@/types/CategoriesTypes';
 import classNames from 'classnames';
 import styles from './styles/Unique.module.scss';
 
@@ -15,7 +16,12 @@ const AMOUNT_OF_SLIDES = 1;
 
 export const Unique = () => {
   const { products } = useProducts();
-  const categories = ['Laptops', 'Smartphones', 'Tablets', 'Audio Equipment'];
+  const categories = [
+    CATEGORIES_ENUM.LAPTOPS,
+    CATEGORIES_ENUM.SMARTPHONES,
+    CATEGORIES_ENUM.TABLETS,
+    CATEGORIES_ENUM.AUDIO_EQUIPMENT,
+  ];
   const featuredProducts = filterProductsByCategory(products, categories);
   const productsToRender = featuredProducts.slice(0, AMOUNT_OF_SLIDES);
   const t = useTranslations();

@@ -4,29 +4,27 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 
 export default function NotFound() {
-  const [showContent, setShowContent] = useState(false);
+  const [showText, setShowText] = useState(false);
+
   useEffect(() => {
-    const t = setTimeout(() => setShowContent(true), 800);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => setShowText(true), 1000);
+    return () => clearTimeout(timer);
   }, []);
 
   return (
-    <div style={styles.bg}>
-      <div style={styles.meteors}>
-        {Array.from({ length: 5 }).map((_, i) => (
-          <div
-            key={i}
-            style={{ ...styles.meteor, animationDelay: `${i * 0.3}s` }}
-          />
-        ))}
+    <div style={styles.container}>
+      <div style={styles.errorCode}>
+        <span style={{ ...styles.digit, animationDelay: '0s' }}>4</span>
+        <span style={{ ...styles.digit, animationDelay: '0.2s' }}>0</span>
+        <span style={{ ...styles.digit, animationDelay: '0.4s' }}>4</span>
       </div>
 
-      {showContent && (
-        <div style={styles.center}>
-          <h1 style={styles.code}>404</h1>
-          <p style={styles.msg}>Page lost in the cosmos...</p>
-          <Link href="/" style={styles.btn}>
-            Return to Earth
+      {showText && (
+        <div style={styles.message}>
+          <h1 style={styles.title}>Oops! Page not found</h1>
+          <p style={styles.subtitle}>We can't find what you're looking for.</p>
+          <Link href="/" style={styles.button}>
+            ← Go Home
           </Link>
         </div>
       )}
@@ -34,59 +32,79 @@ export default function NotFound() {
   );
 }
 
-const styles: Record<string, React.CSSProperties> = {
-  bg: {
-    position: 'relative',
-    width: '100%',
+const bounce = {
+  animation: 'bounce 0.6s ease forwards',
+  opacity: 0,
+  transform: 'translateY(-50px)',
+};
+
+const styles: { [key: string]: React.CSSProperties } = {
+  container: {
     minHeight: '100vh',
-    background: '#101750',
-    overflow: 'hidden',
+    backgroundColor: '#101750',
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'center',
     color: '#fff',
     fontFamily: 'sans-serif',
-  },
-  meteors: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    width: '100%',
-    height: '100%',
-  },
-  meteor: {
-    position: 'absolute',
-    top: '-10%',
-    left: `${Math.random() * 100}%`,
-    width: '2px',
-    height: '80px',
-    background: 'linear-gradient(white, transparent)',
-    opacity: 0,
-    animation: 'meteor 1.2s linear infinite',
-  },
-  center: {
-    position: 'relative',
-    top: '40%',
     textAlign: 'center',
+    padding: '2rem',
   },
-  code: { fontSize: '6rem', margin: 0 },
-  msg: { fontSize: '1.5rem', margin: '1rem 0' },
-  btn: {
+  errorCode: {
+    display: 'flex',
+    fontSize: '8rem',
+    fontWeight: 'bold',
+    gap: '1rem',
+  },
+  digit: {
+    color: '#fb2e86',
+    ...bounce,
+    animationName: 'bounce',
+  },
+  message: {
+    marginTop: '2rem',
+    animation: 'fadeIn 1s ease forwards',
+    opacity: 0,
+  },
+  title: {
+    fontSize: '2.5rem',
+    margin: 0,
+  },
+  subtitle: {
+    marginTop: '0.5rem',
+    fontSize: '1.2rem',
+    color: '#ccc',
+  },
+  button: {
+    display: 'inline-block',
+    marginTop: '1.5rem',
     padding: '0.75rem 1.5rem',
-    background: '#fb2e86',
+    backgroundColor: '#fb2e86',
     color: '#fff',
-    borderRadius: '0.375rem',
     textDecoration: 'none',
-    transition: 'background 0.3s',
+    borderRadius: '0.5rem',
+    fontWeight: 600,
+    transition: 'background-color 0.3s ease',
   },
 };
 
-// inject animations
+// Add global animation styles (can be moved to globals.css)
 if (typeof window !== 'undefined') {
-  const st = document.createElement('style');
-  st.innerHTML = `
-    @keyframes meteor {
-      0% {transform: translateY(0) rotate(45deg); opacity: 1;}
-      100% {transform: translateY(110vh) rotate(45deg); opacity: 0;}
+  const style = document.createElement('style');
+  style.innerHTML = `
+    @keyframes bounce {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
-    a:hover { background: #d11e70 !important; }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
   `;
-  document.head.appendChild(st);
+  document.head.appendChild(style);
 }

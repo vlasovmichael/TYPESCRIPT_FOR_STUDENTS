@@ -12,7 +12,6 @@ import Autocomplete, {
 } from '@/components/Autocomplete/Autocomplete';
 import SearchIcon from '@/components/icons/SearchIcon';
 
-import '@/styles/Button/index.scss';
 import styles from './Search.module.scss';
 import classNames from 'classnames';
 
@@ -57,7 +56,7 @@ export default function Search() {
       <button
         type="submit"
         aria-label="Search"
-        className={classNames(styles.Search__button, 'btn')}
+        className={`${styles.Search__button} btn`}
       >
         <SearchIcon className={styles.Search__icon} />
       </button>

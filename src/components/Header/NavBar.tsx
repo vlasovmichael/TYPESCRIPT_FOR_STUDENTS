@@ -1,15 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-
 import { useLocaleAndTranslations } from '@/hooks/useLocaleAndTranslations';
-
 import { usePathname } from 'next/navigation';
-
 import Search from '../Search/Search';
-
 import LogoIcon from '@/components/icons/LogoIcon';
-
 import classNames from 'classnames';
 import styles from './Header.module.scss';
 
@@ -27,7 +22,7 @@ const NavBar = () => {
 
   return (
     <nav className={styles.NavBar}>
-      <div className="LayoutBox flex justify-between items-center">
+      <div className="container mx-auto flex justify-between items-center">
         <div className="space-x-4 flex items-center">
           <Link
             href={`/${locale}`}

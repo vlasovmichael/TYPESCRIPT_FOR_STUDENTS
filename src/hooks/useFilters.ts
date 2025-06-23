@@ -1,4 +1,6 @@
+// src/hooks/useFilters.ts
 import { useProductData } from './useProductData';
+import { FiltersType } from '@/types/FiltersType';
 
 export const useFilters = () => {
   const {
@@ -6,5 +8,5 @@ export const useFilters = () => {
     loading,
     error,
   } = useProductData((data) => data.filters);
-  return { filters: filters || {}, loading, error };
+  return { filters: filters || ({} as FiltersType), loading, error };
 };

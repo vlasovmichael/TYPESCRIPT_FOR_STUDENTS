@@ -1,7 +1,7 @@
+import Link from 'next/link';
 import Image from 'next/image';
 import { getSafeImageUrl } from '@/lib/utils';
 import { Product } from '@/types/SliderTypes';
-import Link from 'next/link';
 import { useLocaleAndTranslations } from '@/hooks/useLocaleAndTranslations';
 import classNames from 'classnames';
 import styles from './styles/SliderCategoryOnly.module.scss';
@@ -21,7 +21,7 @@ const SliderCategoryOnly = ({ product }: { product: Product }) => {
         />
         <Link
           className={classNames(styles['Slider--CategoryOnly__link'], 'btn')}
-          href={`/${locale}/products`}
+          href={`/${locale}/products?category=${encodeURIComponent(product.category.toLowerCase())}`}
         >
           {t('ViewCategory')}
         </Link>

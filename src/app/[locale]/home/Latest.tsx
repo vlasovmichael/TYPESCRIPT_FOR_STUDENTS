@@ -7,6 +7,7 @@ import { filterProductsByCategory } from '@/lib/filterProductsByCategory';
 import { useProducts } from '@/hooks/useProducts';
 import styles from './styles/Latest.module.scss';
 import { SLIDER_VARIANT_ENUM } from '@/types/SliderTypes';
+import { CATEGORIES_ENUM } from '@/types/CategoriesTypes';
 
 const PRODUCTS_NEW_ARRIVAL = 6;
 const PRODUCTS_BEST_SELLERS = 12;
@@ -18,10 +19,10 @@ export const Latest = () => {
   const { products, loading } = useProducts();
 
   const categories = [
-    'Wearable Technology',
-    'Mobile Phones',
-    'Smart Home Devices',
-    'Gaming Consoles',
+    CATEGORIES_ENUM.WEARABLE_TECHNOLOGY,
+    CATEGORIES_ENUM.MOBILE_PHONES,
+    CATEGORIES_ENUM.SMART_HOME_DEVICES,
+    CATEGORIES_ENUM.GAMING_CONSOLES,
   ];
 
   const featuredProducts = filterProductsByCategory(products, categories);

@@ -1,12 +1,13 @@
 'use client';
 
 import React, { useState, useRef, useLayoutEffect } from 'react';
+import Image from 'next/image';
 import { useParams } from 'next/navigation';
+import Slider from 'react-slick';
 import { SliderWithPaginationProps } from '@/types/SliderTypes';
 import getComponentByVariant from './variants/SliderVariants';
-import Slider from 'react-slick';
-import Image from 'next/image';
-
+import { SLIDER_VARIANT_ENUM } from '@/types/SliderTypes';
+import { Product } from '@/types/SliderTypes';
 import classNames from 'classnames';
 import '@/styles/slick.scss';
 import '@/styles/slick-utils.scss';
@@ -18,6 +19,9 @@ export const SliderItem = ({
   variant,
   useSlider,
 }: SliderWithPaginationProps) => {
+  const actualVariant: SLIDER_VARIANT_ENUM =
+    variant ?? SLIDER_VARIANT_ENUM.DEFAULT;
+
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
   const [nav1, setNav1] = useState<Slider | null>(null);
@@ -30,8 +34,8 @@ export const SliderItem = ({
   const idFromRoute = params?.id;
   const currentProduct = items.find((p) => p.id === idFromRoute);
 
-  const isVertical = variant === 'vertical';
-  const isAutoplay = variant == 'imageOnly';
+  const isVertical = actualVariant === SLIDER_VARIANT_ENUM.VERTICAL;
+  const isAutoplay = actualVariant === SLIDER_VARIANT_ENUM.IMAGE_ONLY;
   const AUTO_PLAY_SPEED = 5000;
 
   useLayoutEffect(() => {
@@ -41,18 +45,28 @@ export const SliderItem = ({
     }
   }, []);
 
-  // if (!currentProduct) return null;
-
   if (!useSlider) {
     return (
-      <div className={classNames(styles[`Slider--${variant}`])}>
-        {items.map((product) => (
-          <div key={product.id}>
-            {getComponentByVariant(variant, product, 0)}
+      <div className={classNames(styles[`Slider--${actualVariant}`])}>
+        {items.map((product, idx) => (
+          <div key={product.id || `product-${idx}`}>
+            {getComponentByVariant(actualVariant, product, 0)}
           </div>
         ))}
       </div>
     );
+  }
+
+  if (isVertical) {
+    if (!currentProduct) {
+      return null;
+    }
+    if (
+      !Array.isArray(currentProduct.imageSet) ||
+      currentProduct.imageSet.length === 0
+    ) {
+      return null;
+    }
   }
 
   const settings = {
@@ -82,27 +96,31 @@ export const SliderItem = ({
     },
   };
 
-  const slides = isVertical
-    ? currentProduct.imageSet.map((_, i) => ({
-        key: `image-${i}`,
-        product: currentProduct,
-        index: i,
-      }))
-    : items.map((product, i) => ({
-        key: product.id || `product-${i}`,
-        product,
-        index: i,
-      }));
+  let slides: Array<{ key: string; product: Product; index: number }> = [];
+
+  if (isVertical && currentProduct) {
+    slides = currentProduct.imageSet.map((_, i) => ({
+      key: `image-${i}`,
+      product: currentProduct,
+      index: i,
+    }));
+  } else {
+    slides = items.map((product, i) => ({
+      key: product.id || `product-${i}`,
+      product,
+      index: i,
+    }));
+  }
 
   return (
-    <div className={classNames(styles[`Slider--${variant}`])}>
-      {isVertical && (
+    <div className={classNames(styles[`Slider--${actualVariant}`])}>
+      {isVertical && currentProduct && (
         <div className={styles.SliderThumbs}>
           <Slider {...thumbSettings} ref={thumbSliderRef}>
-            {currentProduct.imageSet.map((img, i) => (
-              <div key={currentProduct.id}>
+            {currentProduct.imageSet.map((imgUrl, i) => (
+              <div key={`thumb-${currentProduct.id}-${i}`}>
                 <Image
-                  src={img}
+                  src={imgUrl}
                   alt={`Thumb ${i}`}
                   className="w-full rounded cursor-pointer"
                   width={192}
@@ -116,9 +134,9 @@ export const SliderItem = ({
       )}
 
       <Slider {...settings} ref={mainSliderRef}>
-        {slides.map(({ product }) => (
-          <div key={product.id}>
-            {getComponentByVariant(variant, product, currentImageIndex)}
+        {slides.map(({ product, index }) => (
+          <div key={product.id + '-' + index}>
+            {getComponentByVariant(actualVariant, product, currentImageIndex)}
           </div>
         ))}
       </Slider>

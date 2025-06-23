@@ -25,3 +25,7 @@ const Home = () => {
 };
 
 export default Home;
+
+export async function generateStaticParams() {
+  return [{ locale: 'en' }, { locale: 'pl' }];
+}

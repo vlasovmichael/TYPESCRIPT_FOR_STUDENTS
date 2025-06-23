@@ -20,14 +20,12 @@ const TopBar = () => {
   );
 
   const dispatch = useDispatch();
-
   const params = useParams();
-
   const locale = typeof params?.locale === 'string' ? params.locale : 'en';
 
   return (
     <nav className={classNames(styles.TopBar)}>
-      <div className="LayoutBox flex justify-between items-center max-w-6xl mx-auto">
+      <div className="container flex justify-between items-center max-w-6xl mx-auto">
         <div className={styles.TopBar__info}>
           <Link
             className={styles.TopBar__contact}

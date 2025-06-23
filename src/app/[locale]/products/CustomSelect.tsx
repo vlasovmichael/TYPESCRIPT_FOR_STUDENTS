@@ -8,6 +8,7 @@ import { setSortOrder } from '@/store/slices/sortSlice';
 import { useTranslations } from 'next-intl';
 import CustomDropdownIndicator from './CustomSelectIndicator';
 import { CustomSelectStyles } from './CustomSelectStyles';
+import { StylesConfig } from 'react-select';
 import styles from './styles/CustomSelect.module.scss';
 
 type SelectOption = {
@@ -64,7 +65,7 @@ export const CustomSelect = () => {
         <span className={styles.CustomSelect__text}>
           {t('CustomSelectPage')}
         </span>
-        <Select
+        <Select<SelectOption>
           options={PerPageOptions}
           value={PerPageOptions.find((o) => o.value === itemsPerPage)}
           onChange={handlePerPageChange}
@@ -73,7 +74,7 @@ export const CustomSelect = () => {
             IndicatorSeparator: () => null,
           }}
           isSearchable={false}
-          styles={CustomSelectStyles}
+          styles={CustomSelectStyles as StylesConfig<SelectOption, false>}
         />
       </div>
 
@@ -81,7 +82,7 @@ export const CustomSelect = () => {
         <span className={styles.CustomSelect__text}>
           {t('CustomSelectSort')}
         </span>
-        <Select
+        <Select<SortingOption>
           options={sortingOptions}
           value={sortingOptions.find((o) => o.value === sortOrder)}
           onChange={handleSortChange}
@@ -90,7 +91,7 @@ export const CustomSelect = () => {
             IndicatorSeparator: () => null,
           }}
           isSearchable={false}
-          styles={CustomSelectStyles}
+          styles={CustomSelectStyles as StylesConfig<SortingOption, false>}
         />
       </div>
     </div>

@@ -14,26 +14,19 @@ const getComponentByVariant = (
 ) => {
   switch (variant) {
     case SLIDER_VARIANT_ENUM.IMAGE_ONLY:
-      return <SliderImageOnly product={product} activeIndex={activeIndex} />;
+      return <SliderImageOnly product={product} />;
     case SLIDER_VARIANT_ENUM.CATEGORY_ONLY:
-      return <SliderCategoryOnly product={product} activeIndex={activeIndex} />;
+      return <SliderCategoryOnly product={product} />;
     case SLIDER_VARIANT_ENUM.DEFAULT:
-      return <SliderDefault product={product} activeIndex={activeIndex} />;
+      return <SliderDefault product={product} />;
     case SLIDER_VARIANT_ENUM.DEFAULT_WITH_OLD_PRICE:
-      return (
-        <SliderDefaultWithOldPrice
-          product={product}
-          activeIndex={activeIndex}
-        />
-      );
+      return <SliderDefaultWithOldPrice product={product} />;
     case SLIDER_VARIANT_ENUM.VERTICAL:
       return <SliderVertical product={product} activeIndex={activeIndex} />;
     case SLIDER_VARIANT_ENUM.DEFAULT_LATEST:
-      return (
-        <SliderDefaultLatest product={product} activeIndex={activeIndex} />
-      );
+      return <SliderDefaultLatest product={product} />;
     default:
-      return <SliderImageOnly product={product} activeIndex={activeIndex} />;
+      return <SliderImageOnly product={product} />;
   }
 };
 

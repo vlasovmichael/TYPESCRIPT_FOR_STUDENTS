@@ -5,6 +5,7 @@ import { useProducts } from '@/hooks/useProducts';
 import { filterProductsByCategory } from '@/lib/filterProductsByCategory';
 import { SliderWithPagination } from '@/components/Slider/Slider';
 import { SLIDER_VARIANT_ENUM } from '@/types/SliderTypes';
+import { CATEGORIES_ENUM } from '@/types/CategoriesTypes';
 import styles from './styles/TopCategories.module.scss';
 
 const AMOUNT_OF_SLIDES = 12;
@@ -13,7 +14,12 @@ export const TopCategories = () => {
   const { products, loading } = useProducts();
   const t = useTranslations();
 
-  const categories = ['Laptops', 'Smartphones', 'Tablets', 'Audio Equipment'];
+  const categories = [
+    CATEGORIES_ENUM.LAPTOPS,
+    CATEGORIES_ENUM.SMARTPHONES,
+    CATEGORIES_ENUM.TABLETS,
+    CATEGORIES_ENUM.AUDIO_EQUIPMENT,
+  ];
   const featuredProducts = filterProductsByCategory(products, categories);
   const productsToRender = featuredProducts.slice(0, AMOUNT_OF_SLIDES);
 

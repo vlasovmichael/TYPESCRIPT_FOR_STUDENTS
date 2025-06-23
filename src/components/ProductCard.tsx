@@ -19,12 +19,12 @@ import styles from '@/app/[locale]/products/styles/Products.module.scss';
 export default function ProductCard({ product }: { product: Product }) {
   const locale = useLocale();
   const dispatch = useDispatch();
-  const { loading } = useProducts();
+  // const { loading } = useProducts();
 
   const { id, name, price, imageSet } = product;
 
   const handleAddToCart = () => {
-    dispatch(addToCart({ id, name, price, quantity: 1, imageSet }));
+    dispatch(addToCart({ id, name, price, imageSet }));
   };
 
   return (
