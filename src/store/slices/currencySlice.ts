@@ -1,8 +1,6 @@
-// store/slices/currencySlice.ts
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
 export type Currency = 'USD' | 'EUR';
-
 interface CurrencyState {
   value: Currency;
 }

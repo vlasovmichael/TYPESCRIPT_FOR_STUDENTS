@@ -1,8 +1,9 @@
+import Image from 'next/image';
+import Link from 'next/link';
 import CheckIcon from '@/components/icons/CheckIcon';
 import FacebookIcon from '@/components/icons/FacebookIcon';
 import TwitterIcon from '@/components/icons/TwitterIcon';
 import InstagramIcon from '@/components/icons/InstagramIcon';
-import Image from 'next/image';
 
 export const blogs = [
   {
@@ -37,7 +38,7 @@ export const blogs = [
   },
 ];
 
-export const discountData = (t: (key: string) => string) => [
+export const discountData = (t: (key: string) => string, locale: string) => [
   {
     label: t('headphonesLabel'),
     content: (
@@ -70,7 +71,9 @@ export const discountData = (t: (key: string) => string) => [
               {t('feature3')}
             </li>
           </ul>
-          <button className="btn">{t('discountButton')}</button>
+          <Link className="btn" href={`/${locale}/products`}>
+            {t('discountButton')}
+          </Link>
         </div>
         <div className="Tabs__image">
           <Image
@@ -112,7 +115,9 @@ export const discountData = (t: (key: string) => string) => [
               {t('feature4')}
             </li>
           </ul>
-          <button className="btn">{t('discountButton')}</button>
+          <Link className="btn" href={`/${locale}/products`}>
+            {t('discountButton')}
+          </Link>
         </div>
         <div className="Tabs__image">
           <Image
@@ -154,7 +159,9 @@ export const discountData = (t: (key: string) => string) => [
               {t('feature3')}
             </li>
           </ul>
-          <button className="btn">{t('discountButton')}</button>
+          <Link className="btn" href={`/${locale}/products`}>
+            {t('discountButton')}
+          </Link>
         </div>
         <div className="Tabs__image">
           <Image

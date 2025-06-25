@@ -1,4 +1,3 @@
-// redux/slices/cartSlice.ts
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
 export interface CartItem {
@@ -8,7 +7,6 @@ export interface CartItem {
   quantity: number;
   imageSet: string[];
 }
-
 interface CartState {
   items: CartItem[];
 }

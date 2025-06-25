@@ -1,4 +1,3 @@
-// src/api/getProducts.ts
 import { getProductsData } from './getProductsData';
 import { Product } from '@/types/SliderTypes';
 

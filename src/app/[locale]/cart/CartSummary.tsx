@@ -8,18 +8,18 @@ import { clearCart } from '@/store/slices/cartSlice';
 import classNames from 'classnames';
 import styles from './Cart.module.scss';
 
-const SHIPPING = 100;
+const SHIPPING_COST_USD = 100;
 
 export const CartSummary = () => {
   const t = useTranslations();
   const dispatch = useDispatch();
   const items = useSelector((state: RootState) => state.cart.items);
 
-  const subtotal = items.reduce(
+  const subtotalPrice = items.reduce(
     (acc, item) => acc + item.price * item.quantity,
     0,
   );
-  const total = subtotal + SHIPPING;
+  const total = subtotalPrice + SHIPPING_COST_USD;
 
   return (
     <div className={styles.Cart__summary}>
@@ -28,7 +28,7 @@ export const CartSummary = () => {
           <li>
             <span>{t('CartSubtotal')}:</span>
             <span>
-              <CurrencyPrice price={subtotal} />
+              <CurrencyPrice price={subtotalPrice} />
             </span>
           </li>
           <li>
@@ -40,7 +40,7 @@ export const CartSummary = () => {
           <li>
             <span>{t('CartShipping')}</span>
             <span>
-              <CurrencyPrice price={SHIPPING} />
+              <CurrencyPrice price={SHIPPING_COST_USD} />
             </span>
           </li>
         </ul>

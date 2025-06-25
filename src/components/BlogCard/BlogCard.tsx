@@ -1,14 +1,14 @@
 'use client";';
 
 import Link from 'next/link';
-import { useLocaleAndTranslations } from '@/hooks/useLocaleAndTranslations';
 import Image from 'next/image';
+import { useLocaleAndTranslations } from '@/hooks/useLocaleAndTranslations';
 import { Blog } from '@/types/BlogTypes';
 import { formattedDate } from '@/lib/utils';
 import PenIcon from '@/components/icons/PenIcon';
 import CalendarIcon from '@/components/icons/CalendarIcon';
-import styles from './BlogCard.module.scss';
 import classNames from 'classnames';
+import styles from './BlogCard.module.scss';
 
 export default function ProductCard({ blog }: { blog: Blog }) {
   const { locale, t } = useLocaleAndTranslations();

@@ -1,9 +1,10 @@
 'use client";';
 
 import Link from 'next/link';
-import { useLocale } from 'next-intl';
-import { CurrencyPrice } from '@/components/CurrencyPrice';
 import Image from 'next/image';
+import { useLocale } from 'next-intl';
+import { useDispatch } from 'react-redux';
+import { CurrencyPrice } from '@/components/CurrencyPrice';
 import { getSafeImageUrl } from '@/lib/utils';
 import { Product } from '@/types/SliderTypes';
 import StarRating from '@/components/StarRating/StarRating';
@@ -11,15 +12,12 @@ import CartIcon from '@/components/icons/CartIcon';
 import FavouriteIcon from '@/components/icons/FavouriteIcon';
 import ZoomIcon from '@/components/icons/ZoomIcon';
 import { PhotoProvider, PhotoView } from 'react-photo-view';
-import { useDispatch } from 'react-redux';
 import { addToCart } from '@/store/slices/cartSlice';
-import { useProducts } from '@/hooks/useProducts';
 import styles from '@/app/[locale]/products/styles/Products.module.scss';
 
 export default function ProductCard({ product }: { product: Product }) {
   const locale = useLocale();
   const dispatch = useDispatch();
-  // const { loading } = useProducts();
 
   const { id, name, price, imageSet } = product;
 
@@ -34,11 +32,6 @@ export default function ProductCard({ product }: { product: Product }) {
           href={`/${locale}/product/${product.id}`}
           className={styles.Products__image}
         >
-          {/* {loading ? (
-            <div>loading</div>
-          ) : (
-            
-          )} */}
           <Image
             src={getSafeImageUrl(product.imageSet[0]) || product.thumbnail}
             className={styles.Products__img}

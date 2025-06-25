@@ -1,4 +1,3 @@
-// src/app/[locale]/I18nProvider.tsx
 import { ReactNode } from 'react';
 import { NextIntlClientProvider } from 'next-intl';
 

@@ -24,18 +24,14 @@ export default function Hero() {
 
   return (
     <section className={styles.Hero}>
-      <div
-        className={classNames(
-          styles.Hero__container,
-          'custom-container relative flex items-center flex-col',
-        )}
-      >
+      <div className={classNames(styles.Hero__container)}>
         <Image
           src="/assets/hero-lamp.png"
           className={styles.Hero__lamp}
           alt="Hero lamp"
           width={387}
           height={387}
+          priority
         />
         <div className={styles.Hero__content}>
           <span className={styles.Hero__SubTitle}>{t('HeroSubTitle')}....</span>
@@ -48,10 +44,11 @@ export default function Hero() {
             {t('HeroButton')}
           </Link>
         </div>
-        <div className={styles.Hero__Slider}>
+        <div className={classNames(styles.Hero__Slider, 'HeroSlider')}>
           <SliderWithPagination
             items={productsToRender}
             loading={loading}
+            slidesPerView={1}
             variant={SLIDER_VARIANT_ENUM.IMAGE_ONLY}
           />
           <div className={styles.Hero__discount}>

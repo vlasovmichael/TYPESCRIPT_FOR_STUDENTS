@@ -1,8 +1,7 @@
 import React from 'react';
 import { PAGINATION_LIMITS } from './PaginationLimits';
-import styles from './styles/Pagination.module.scss';
 import classNames from 'classnames';
-
+import styles from './styles/Pagination.module.scss';
 interface PaginationProps {
   currentPage: number;
   totalPages: number;

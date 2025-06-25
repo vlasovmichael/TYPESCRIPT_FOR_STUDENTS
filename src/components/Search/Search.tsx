@@ -11,9 +11,7 @@ import Autocomplete, {
   AutocompleteHandle,
 } from '@/components/Autocomplete/Autocomplete';
 import SearchIcon from '@/components/icons/SearchIcon';
-
 import styles from './Search.module.scss';
-import classNames from 'classnames';
 
 export default function Search() {
   const dispatch = useDispatch();
@@ -29,7 +27,7 @@ export default function Search() {
   const performSearch = (query: string) => {
     dispatch(setQuery(query));
     router.push(`/${locale}/products?search=${encodeURIComponent(query)}`);
-    autocompleteRef.current?.clear(); // clear input
+    autocompleteRef.current?.clear();
   };
 
   const onSelect = (item: string) => {

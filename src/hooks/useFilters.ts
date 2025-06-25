@@ -1,4 +1,3 @@
-// src/hooks/useFilters.ts
 import { useProductData } from './useProductData';
 import { FiltersType } from '@/types/FiltersType';
 

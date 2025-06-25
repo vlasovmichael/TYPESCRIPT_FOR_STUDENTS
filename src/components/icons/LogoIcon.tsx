@@ -31,7 +31,7 @@ const LogoIcon = () => {
     };
     animationFrameId = requestAnimationFrame(animate);
     return () => cancelAnimationFrame(animationFrameId);
-  }, [hoverWidth]);
+  }, [hoverWidth, animatedWidth]);
 
   const handleMouseMove = (e: React.MouseEvent<SVGSVGElement>) => {
     if (!svgRef.current) return;

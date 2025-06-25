@@ -4,8 +4,6 @@ export const getResponsiveSettings = (defaultSlides: number) => [
     settings: {
       slidesToShow: Math.min(3, defaultSlides),
       slidesToScroll: Math.min(3, defaultSlides),
-      infinite: true,
-      dots: true,
     },
   },
   {

@@ -1,13 +1,16 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import { useLocaleAndTranslations } from '@/hooks/useLocaleAndTranslations';
 import Tabs from '@/components/Tabs/Tabs';
 import { discountData } from '@/lib/data';
 import styles from './styles/Discount.module.scss';
 
 export const Discount = () => {
   const t = useTranslations('discountSection');
-  const getDiscountData = discountData(t);
+  const { locale } = useLocaleAndTranslations();
+
+  const getDiscountData = discountData(t, locale);
 
   return (
     <section className={styles.Discount}>

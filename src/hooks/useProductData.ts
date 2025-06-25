@@ -1,4 +1,3 @@
-// src/hooks/useProductData.ts
 'use client';
 
 import { useEffect, useState } from 'react';

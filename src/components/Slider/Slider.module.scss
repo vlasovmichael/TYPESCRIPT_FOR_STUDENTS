@@ -136,14 +136,19 @@
   &--defaultLatest {
     display: flex;
     flex-wrap: wrap;
-    margin: 0 -1.4rem;
+    justify-content: center;
+    margin: 0 -0.7rem;
 
     > div {
       width: calc((100% - #{5rem}) / 3);
       margin: 0 0.7rem 1.5rem;
 
+      img {
+        width: 100%;
+      }
+
       @include respond(tab-land) {
-        width: calc((100% - #{2rem}) / 2);
+        width: calc((100% - #{3rem}) / 2);
         margin-bottom: 1.5rem;
       }
 

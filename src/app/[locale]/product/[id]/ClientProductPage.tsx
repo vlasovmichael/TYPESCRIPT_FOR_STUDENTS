@@ -1,45 +1,28 @@
 'use client';
 
-import { use } from 'react';
 import { useDispatch } from 'react-redux';
-import { notFound } from 'next/navigation';
-import { CurrencyPrice } from '@/components/CurrencyPrice';
+import { notFound, useParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { ProductDescription } from '@/lib/data';
-import { filterProductsByCategory } from '@/lib/filterProductsByCategory';
-import { SliderWithPagination } from '@/components/Slider/Slider';
-import StarRating from '@/components/StarRating/StarRating';
 import Spinner from '@/components/Spinner/Spinner';
-import Tabs from '@/components/Tabs/Tabs';
 import { useProducts } from '@/hooks/useProducts';
-import { Product } from '@/types/SliderTypes';
 import { addToCart } from '@/store/slices/cartSlice';
 import { SLIDER_VARIANT_ENUM } from '@/types/SliderTypes';
+import { filterProductsByCategory } from '@/lib/filterProductsByCategory';
+import { ProductDescription } from '@/lib/data';
+import { SliderWithPagination } from '@/components/Slider/Slider';
+import StarRating from '@/components/StarRating/StarRating';
+import { CurrencyPrice } from '@/components/CurrencyPrice';
+import Tabs from '@/components/Tabs/Tabs';
 import styles from './ProductItem.module.scss';
 import classNames from 'classnames';
 
 const AMOUNT_OF_SLIDES = 4;
 
-export default function Page({ params }: { params: any }) {
+export default function ProductPage() {
   const t = useTranslations('ProductDescription');
-  const resolvedParams = use(params);
-  const getProductDescription = ProductDescription(t);
-  if (
-    !resolvedParams ||
-    typeof resolvedParams !== 'object' ||
-    !('id' in resolvedParams)
-  ) {
-    return notFound();
-  }
-  const { id } = resolvedParams as { id: string };
-
+  const { id } = useParams<{ id: string }>();
   const { products, loading, error } = useProducts();
-  const product: Product | undefined = products.find((p) => p.id === id);
   const dispatch = useDispatch();
-
-  const handleAdd = () => {
-    dispatch(addToCart({ id, name, price, imageSet }));
-  };
 
   if (loading) {
     return (
@@ -48,15 +31,33 @@ export default function Page({ params }: { params: any }) {
       </div>
     );
   }
-  if (error) return <p>Something went wrong</p>;
-  if (!product) return notFound();
+  if (error) {
+    return <p>Something went wrong</p>;
+  }
 
-  const { name, price, imageSet } = product;
+  const product = products.find((p) => p.id === id);
+  if (!product) {
+    return notFound();
+  }
 
-  const featuredProducts = filterProductsByCategory(products, [
-    product.category,
-  ]);
-  const productsToRender = featuredProducts.slice(0, AMOUNT_OF_SLIDES);
+  const { name, price, wasPrice, imageSet, rating, description, category } =
+    product;
+
+  const handleAdd = () =>
+    dispatch(
+      addToCart({
+        id,
+        name,
+        price,
+        imageSet,
+      }),
+    );
+
+  const productsToRender = filterProductsByCategory(products, [category])
+    .filter((p) => p.id !== id)
+    .slice(0, AMOUNT_OF_SLIDES);
+
+  const tabs = ProductDescription(t);
 
   return (
     <main className={styles.ProductItem}>
@@ -70,19 +71,17 @@ export default function Page({ params }: { params: any }) {
           <div className={styles.ProductItem__main}>
             <h3 className={styles.ProductItem__title}>{name}</h3>
             <div className={styles.ProductItem__rating}>
-              <StarRating value={product.rating.value} />
+              <StarRating value={rating.value} />
             </div>
             <div className={styles.ProductItem__prices}>
               <span className={styles.ProductItem__price}>
                 <CurrencyPrice price={price} />
               </span>
               <span className={styles.ProductItem__price_old}>
-                <CurrencyPrice price={product.wasPrice} />
+                <CurrencyPrice price={wasPrice} />
               </span>
             </div>
-            <p className={styles.ProductItem__description}>
-              {product.description}
-            </p>
+            <p className={styles.ProductItem__description}>{description}</p>
             <button
               onClick={handleAdd}
               className={classNames(styles.ProductItem__button, 'btn')}
@@ -95,7 +94,7 @@ export default function Page({ params }: { params: any }) {
 
       <section className={styles.TabsSection}>
         <div className="custom-container">
-          <Tabs tabs={getProductDescription} />
+          <Tabs tabs={tabs} />
         </div>
       </section>
 

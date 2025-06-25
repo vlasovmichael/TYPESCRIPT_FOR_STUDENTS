@@ -7,6 +7,7 @@ export const CustomSelectStyles: StylesConfig = {
     borderColor: 'var(--color-grey-2)',
     borderRadius: 'var(--border-radius)',
     boxShadow: 'none',
+    minWidth: '6rem',
     cursor: 'pointer',
     '&:hover': {
       borderColor: 'var(--color-grey-2)',

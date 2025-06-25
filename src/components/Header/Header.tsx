@@ -1,6 +1,5 @@
 import NavBar from './NavBar';
 import TopBar from './TopBar';
-
 import styles from './Header.module.scss';
 
 const Header = () => {

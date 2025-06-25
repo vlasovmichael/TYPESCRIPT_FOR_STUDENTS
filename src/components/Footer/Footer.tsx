@@ -1,7 +1,7 @@
 'use client';
 
-import { footerData, footerSocials } from '@/lib/data';
 import Link from 'next/link';
+import { footerData, footerSocials } from '@/lib/data';
 import { useLocaleAndTranslations } from '@/hooks/useLocaleAndTranslations';
 import LogoIcon from '@/components/icons/LogoIcon';
 import classNames from 'classnames';

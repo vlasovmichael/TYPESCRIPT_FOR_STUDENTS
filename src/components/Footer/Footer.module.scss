@@ -42,17 +42,6 @@
   &__logo {
     display: inline-block;
     margin-bottom: 1.6rem;
-
-    &:hover svg {
-      fill: transparent;
-      stroke: var(--color-black);
-    }
-
-    svg {
-      fill: var(--color-black);
-      stroke: transparent;
-      transition: all 0.2s ease;
-    }
   }
 
   &__bottom {

@@ -1,4 +1,3 @@
-// src/hooks/useProducts.ts
 import { useProductData } from './useProductData';
 
 export const useProducts = () => {

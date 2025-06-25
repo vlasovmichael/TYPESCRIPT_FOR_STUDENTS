@@ -1,4 +1,3 @@
-// src/app/[locale]/products/page.tsx
 import ClientCartPage from './ClientCartPage';
 
 export default function ProductsPage() {

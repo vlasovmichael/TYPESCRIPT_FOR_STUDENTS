@@ -1,20 +1,23 @@
 import { getProducts } from '@/api/getProducts';
-
 import ClientProductPage from './ClientProductPage';
 
-export default function ProductsPage({ params }: { params: any }) {
-  return <ClientProductPage params={params} />;
+interface StaticParams {
+  locale: string;
+  id: string;
 }
 
-export async function generateStaticParams() {
-  const products = await getProducts();
+export default function ProductsPage() {
+  return <ClientProductPage />;
+}
 
+export async function generateStaticParams(): Promise<StaticParams[]> {
+  const all = await getProducts();
   const locales = ['en', 'pl'];
 
   return locales.flatMap((locale) =>
-    products.map((product) => ({
+    all.map((p) => ({
       locale,
-      id: product.id,
+      id: p.id,
     })),
   );
 }

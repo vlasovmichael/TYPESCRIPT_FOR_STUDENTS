@@ -5,7 +5,6 @@ import ListIcon from '@/components/icons/ListIcon';
 import styles from './styles/LayoutSwitcher.module.scss';
 
 type Layout = 'grid' | 'list';
-
 interface Props {
   layout: Layout;
   setLayout: (layout: Layout) => void;

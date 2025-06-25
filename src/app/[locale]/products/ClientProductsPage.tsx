@@ -1,24 +1,22 @@
-// src/app/[locale]/products/ClientProductsPage.tsx
 'use client';
 
-import { useEffect } from 'react';
-import { useProducts } from '@/hooks/useProducts';
+import { useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
 import ProductCard from '@/components/ProductCard';
-import { useTranslations } from 'next-intl';
 import { Filters } from '@/components/Filters/Filters';
-import LayoutSwitcher from './LayoutSwitcher';
-import { useAppDispatch, useAppSelector } from '@/store/hooks';
+import NoProductsIcon from '@/components/icons/NoProductsIcon';
+import Spinner from '@/components/Spinner/Spinner';
 import { setLayout } from '@/store/slices/layoutSlice';
 import { setCurrentPage } from '@/store/slices/paginationSlice';
-import { useSyncWithURL } from '@/hooks/useSyncWithURL';
-import { CustomSelect } from './CustomSelect';
-import Pagination from './Pagination';
-import Spinner from '@/components/Spinner/Spinner';
 import { filterProducts } from '@/store/selectors';
-import NoProductsIcon from '@/components/icons/NoProductsIcon';
-import styles from './styles/Products.module.scss';
+import { useSyncWithURL } from '@/hooks/useSyncWithURL';
+import { useAppDispatch, useAppSelector } from '@/store/hooks';
+import { useProducts } from '@/hooks/useProducts';
+import { CustomSelect } from './CustomSelect';
+import LayoutSwitcher from './LayoutSwitcher';
+import Pagination from './Pagination';
 import classNames from 'classnames';
+import styles from './styles/Products.module.scss';
 
 export default function ClientProductsPage() {
   const { products, loading, error } = useProducts();
@@ -42,10 +40,6 @@ export default function ClientProductsPage() {
   );
 
   useSyncWithURL();
-
-  //   useEffect(() => {
-  //     dispatch(setCurrentPage(1));
-  //   }, [query, dispatch]);
 
   if (loading) {
     return (

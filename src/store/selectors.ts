@@ -1,4 +1,3 @@
-// utils/filterProducts.ts
 import { Product } from '@/types/SliderTypes';
 import { FiltersState } from '@/store/slices/filtersSlice';
 

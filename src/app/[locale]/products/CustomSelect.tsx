@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl';
 import Select from 'react-select';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import {
@@ -5,7 +6,6 @@ import {
   resetPagination,
 } from '@/store/slices/paginationSlice';
 import { setSortOrder } from '@/store/slices/sortSlice';
-import { useTranslations } from 'next-intl';
 import CustomDropdownIndicator from './CustomSelectIndicator';
 import { CustomSelectStyles } from './CustomSelectStyles';
 import { StylesConfig } from 'react-select';

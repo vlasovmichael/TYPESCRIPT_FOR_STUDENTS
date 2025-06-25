@@ -22,7 +22,9 @@ export default function NotFound() {
       {showText && (
         <div style={styles.message}>
           <h1 style={styles.title}>Oops! Page not found</h1>
-          <p style={styles.subtitle}>We can't find what you're looking for.</p>
+          <p style={styles.subtitle}>
+            We can`&apos;`t find what you`&apos;`re looking for.
+          </p>
           <Link href="/" style={styles.button}>
             ← Go Home
           </Link>
@@ -41,13 +43,13 @@ const bounce = {
 const styles: { [key: string]: React.CSSProperties } = {
   container: {
     minHeight: '100vh',
-    backgroundColor: '#101750',
+    backgroundColor: 'var(--color-tertiary)',
     display: 'flex',
     flexDirection: 'column',
     alignItems: 'center',
     justifyContent: 'center',
-    color: '#fff',
-    fontFamily: 'sans-serif',
+    color: 'var(--color-white)',
+    fontFamily: 'var(--font-josefin), sans-serif',
     textAlign: 'center',
     padding: '2rem',
   },
@@ -58,7 +60,7 @@ const styles: { [key: string]: React.CSSProperties } = {
     gap: '1rem',
   },
   digit: {
-    color: '#fb2e86',
+    color: 'var(--color-grey-2)',
     ...bounce,
     animationName: 'bounce',
   },
@@ -70,18 +72,19 @@ const styles: { [key: string]: React.CSSProperties } = {
   title: {
     fontSize: '2.5rem',
     margin: 0,
+    color: 'var(--color-white)',
   },
   subtitle: {
     marginTop: '0.5rem',
     fontSize: '1.2rem',
-    color: '#ccc',
+    color: 'var(--color-white)',
   },
   button: {
     display: 'inline-block',
     marginTop: '1.5rem',
     padding: '0.75rem 1.5rem',
-    backgroundColor: '#fb2e86',
-    color: '#fff',
+    backgroundColor: 'var(--color-primary)',
+    color: 'var(--color-white)',
     textDecoration: 'none',
     borderRadius: '0.5rem',
     fontWeight: 600,

@@ -1,15 +1,11 @@
-// app/[locale]/layout.tsx
 import { ReactNode } from 'react';
 import Providers from '@/store/Providers';
 import I18nProvider from './I18nProvider';
 
 import Header from '@/components/Header/Header';
 import Footer from '@/components/Footer/Footer';
+import { fontClasses } from '@/lib/fonts';
 import styles from './layout.module.scss';
-
-// Reuse font classes from root layout
-import { fontClasses } from '../layout';
-
 interface LocaleLayoutProps {
   children: ReactNode;
   params: { locale: string };

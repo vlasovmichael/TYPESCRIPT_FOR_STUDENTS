@@ -1,4 +1,3 @@
-// store/slices/sortSlice.ts
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
 type FiltersState = {

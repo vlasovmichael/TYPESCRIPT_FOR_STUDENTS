@@ -1,6 +1,5 @@
-import { components, DropdownIndicatorProps } from 'react-select';
 import { GroupBase } from 'react-select';
-
+import { components, DropdownIndicatorProps } from 'react-select';
 import SelectIcon from '@/components/icons/SelectIcon';
 
 export const CustomDropdownIndicator = <
