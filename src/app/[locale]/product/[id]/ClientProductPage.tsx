@@ -1,19 +1,19 @@
 'use client';
 
 import { use } from 'react';
-import { useProducts } from '@/hooks/useProducts';
+import { useDispatch } from 'react-redux';
 import { notFound } from 'next/navigation';
 import { CurrencyPrice } from '@/components/CurrencyPrice';
 import { useTranslations } from 'next-intl';
+import { ProductDescription } from '@/lib/data';
 import { filterProductsByCategory } from '@/lib/filterProductsByCategory';
 import { SliderWithPagination } from '@/components/Slider/Slider';
 import StarRating from '@/components/StarRating/StarRating';
-import Tabs from '@/components/Tabs/Tabs';
-import { ProductDescription } from '@/lib/data';
-import { Product } from '@/types/SliderTypes';
-import { useDispatch } from 'react-redux';
-import { addToCart } from '@/store/slices/cartSlice';
 import Spinner from '@/components/Spinner/Spinner';
+import Tabs from '@/components/Tabs/Tabs';
+import { useProducts } from '@/hooks/useProducts';
+import { Product } from '@/types/SliderTypes';
+import { addToCart } from '@/store/slices/cartSlice';
 import { SLIDER_VARIANT_ENUM } from '@/types/SliderTypes';
 import styles from './ProductItem.module.scss';
 import classNames from 'classnames';
@@ -21,8 +21,9 @@ import classNames from 'classnames';
 const AMOUNT_OF_SLIDES = 4;
 
 export default function Page({ params }: { params: any }) {
-  const t = useTranslations();
+  const t = useTranslations('ProductDescription');
   const resolvedParams = use(params);
+  const getProductDescription = ProductDescription(t);
   if (
     !resolvedParams ||
     typeof resolvedParams !== 'object' ||
@@ -58,8 +59,8 @@ export default function Page({ params }: { params: any }) {
   const productsToRender = featuredProducts.slice(0, AMOUNT_OF_SLIDES);
 
   return (
-    <div className={styles.ProductItem}>
-      <div className="container mx-auto">
+    <main className={styles.ProductItem}>
+      <div className="custom-container">
         <div className={styles.ProductItem__sliders}>
           <SliderWithPagination
             items={[product]}
@@ -93,13 +94,13 @@ export default function Page({ params }: { params: any }) {
       </div>
 
       <section className={styles.TabsSection}>
-        <div className="container mx-auto">
-          <Tabs tabs={ProductDescription} />
+        <div className="custom-container">
+          <Tabs tabs={getProductDescription} />
         </div>
       </section>
 
       <section className={styles.RelatedSection}>
-        <div className="container mx-auto">
+        <div className="custom-container">
           <h3>{t('relatedProducts')}</h3>
           <SliderWithPagination
             items={productsToRender}
@@ -109,6 +110,6 @@ export default function Page({ params }: { params: any }) {
           />
         </div>
       </section>
-    </div>
+    </main>
   );
 }

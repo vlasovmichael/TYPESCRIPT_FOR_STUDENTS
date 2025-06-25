@@ -169,9 +169,9 @@ export const discountData = (t: (key: string) => string) => [
   },
 ];
 
-export const ProductDescription = [
+export const ProductDescription = (t: (key: string) => string) => [
   {
-    label: 'Description',
+    label: t('Description'),
     content: (
       <>
         <div className="Tabs__subtitle subtitle">Varius tempor.</div>
@@ -186,7 +186,7 @@ export const ProductDescription = [
           nisi. Mauris ullamcorper quis nisl sed dictum. Maecenas quam risus,
           congue quis accumsan at, imperdiet sed lectus. Aliquam in est purus
         </p>
-        <div className="Tabs__subtitle subtitle">More details</div>
+        <div className="Tabs__subtitle subtitle">{t('MoreDetails')}</div>
         <ul>
           <li>
             <CheckIcon />
@@ -220,10 +220,10 @@ export const ProductDescription = [
     ),
   },
   {
-    label: 'Additional Info',
+    label: t('AdditionalInfo'),
     content: (
       <>
-        <div className="Tabs__subtitle subtitle">Additional Info</div>
+        <div className="Tabs__subtitle subtitle">{t('AdditionalInfo')}</div>
         <p>
           Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras ac quam
           dolor. In dignissim lectus sed nisl tempor, ac porttitor libero
@@ -235,7 +235,7 @@ export const ProductDescription = [
           nisi. Mauris ullamcorper quis nisl sed dictum. Maecenas quam risus,
           congue quis accumsan at, imperdiet sed lectus. Aliquam in est purus
         </p>
-        <div className="Tabs__subtitle subtitle">More details</div>
+        <div className="Tabs__subtitle subtitle">{t('MoreDetails')}</div>
         <p>
           Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras ac quam
           dolor. In dignissim lectus sed nisl tempor, ac porttitor libero
@@ -269,10 +269,10 @@ export const ProductDescription = [
     ),
   },
   {
-    label: 'Reviews',
+    label: t('Reviews'),
     content: (
       <>
-        <div className="Tabs__subtitle subtitle">Reviews</div>
+        <div className="Tabs__subtitle subtitle">{t('Reviews')}</div>
         <p>
           Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras ac quam
           dolor. In dignissim lectus sed nisl tempor, ac porttitor libero
@@ -284,7 +284,7 @@ export const ProductDescription = [
           nisi. Mauris ullamcorper quis nisl sed dictum. Maecenas quam risus,
           congue quis accumsan at, imperdiet sed lectus. Aliquam in est purus
         </p>
-        <div className="Tabs__subtitle subtitle">More details</div>
+        <div className="Tabs__subtitle subtitle">{t('MoreDetails')}</div>
         <p>
           Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras ac quam
           dolor. In dignissim lectus sed nisl tempor, ac porttitor libero
@@ -300,10 +300,10 @@ export const ProductDescription = [
     ),
   },
   {
-    label: 'Video',
+    label: t('Video'),
     content: (
       <>
-        <div className="Tabs__subtitle subtitle">Video</div>
+        <div className="Tabs__subtitle subtitle">{t('Video')}</div>
         <div className="h-96">
           <iframe
             src="https://www.youtube.com/embed/C4sAzkqrRQ0"

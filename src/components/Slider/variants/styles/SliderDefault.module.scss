@@ -1,8 +1,6 @@
 @use 'SliderMixins';
 
 .Slider--default {
-  opacity: 0;
-
   &__item {
     background-color: var(--color-white);
     padding: 1rem;

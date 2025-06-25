@@ -14,7 +14,7 @@ import oldPriceStyles from './styles/SliderDefaultWithOldPrice.module.scss';
 import styles from './styles/SliderDefault.module.scss';
 
 const SliderDefaultWithOldPrice = ({ product }: { product: Product }) => {
-  const { locale, t } = useLocaleAndTranslations();
+  const { locale, t } = useLocaleAndTranslations('categories');
 
   return (
     <PhotoProvider>
@@ -58,7 +58,7 @@ const SliderDefaultWithOldPrice = ({ product }: { product: Product }) => {
         </div>
         <div className={styles['Slider--default__content']}>
           <span className={styles['Slider--default__category']}>
-            {product.category}
+            {t(product.category)}
           </span>
           <div className={oldPriceStyles['Slider--default__prices']}>
             <span className={styles['Slider--default__price']}>

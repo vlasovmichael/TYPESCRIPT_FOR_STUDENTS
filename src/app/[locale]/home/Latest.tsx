@@ -89,8 +89,8 @@ export const Latest = () => {
 
   return (
     <section className={`${styles.Latest} Latest`}>
-      <div className="container mx-auto">
-        <h2 className="text-center mb-8">{t('leatestHeader')}</h2>
+      <div className="custom-container">
+        <h2 className="text-center">{t('leatestHeader')}</h2>
         <Tabs tabs={LatestProducts} />
       </div>
     </section>

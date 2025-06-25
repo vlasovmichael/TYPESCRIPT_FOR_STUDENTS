@@ -11,8 +11,8 @@ export default function ClientCartPage() {
   const items = useSelector((state: RootState) => state.cart.items);
 
   return (
-    <div className={styles.Cart}>
-      <div className="container mx-auto">
+    <main className={styles.Cart}>
+      <div className="custom-container">
         {items.length ? (
           <div className={styles.Cart__wrapper}>
             <CartList />
@@ -22,6 +22,6 @@ export default function ClientCartPage() {
           <CartEmpty />
         )}
       </div>
-    </div>
+    </main>
   );
 }

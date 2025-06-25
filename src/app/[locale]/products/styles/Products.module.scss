@@ -1,9 +1,15 @@
+@use '../../../../styles/mixins' as *;
+
 .ProductsMain {
   margin-bottom: 6rem;
 }
 
 .Products {
   display: flex;
+
+  @include respond(tab-port) {
+    flex-direction: column;
+  }
 
   &__main {
     width: 100%;
@@ -20,6 +26,10 @@
         width: 100%;
         margin: 0 0 2rem;
         flex-direction: row;
+
+        @include respond(phone) {
+          flex-direction: column;
+        }
       }
 
       .Products__header {
@@ -36,6 +46,10 @@
 
       .Products__image {
         flex: 0 0 18rem;
+
+        @include respond(phone) {
+          flex: 0 0 100%;
+        }
       }
 
       .Products__title,
@@ -103,6 +117,15 @@
     &:hover {
       box-shadow: 8px 64px 80px -16px rgba(16, 23, 80, 0.15);
     }
+
+    @include respond(tab-port) {
+      width: calc((100% - #{2rem}) / 2);
+    }
+
+    @include respond(phone-small) {
+      width: 100%;
+      margin: 0 0 1.5rem;
+    }
   }
 
   &__settings {
@@ -110,6 +133,10 @@
     align-items: center;
     justify-content: flex-end;
     margin-bottom: 2rem;
+
+    @include respond(phone) {
+      flex-direction: column;
+    }
   }
 
   &__buttons {

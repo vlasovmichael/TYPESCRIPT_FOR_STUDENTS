@@ -14,7 +14,7 @@ import 'react-photo-view/dist/react-photo-view.css';
 import styles from './styles/SliderDefaultLatest.module.scss';
 
 const SliderDefaultLatest = ({ product }: { product: Product }) => {
-  const t = useTranslations();
+  const t = useTranslations('categories');
   const { id, name, price, imageSet } = product;
 
   const dispatch = useDispatch();
@@ -66,7 +66,7 @@ const SliderDefaultLatest = ({ product }: { product: Product }) => {
         </div>
         <div className={styles['Slider--latest__content']}>
           <span className={styles['Slider--latest__category']}>
-            {product.category}
+            {t(product.category)}
           </span>
           <div className={styles['Slider--latest__prices']}>
             <span className={styles['Slider--latest__price']}>

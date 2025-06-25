@@ -1,6 +1,12 @@
+@use '../../../../styles/mixins' as *;
+
 .Unique {
   padding: 2.2rem 0 5.5rem;
   background-color: #f1f0ff;
+
+  @include respond(phone) {
+    padding-bottom: 2rem;
+  }
 
   h2 {
     margin-bottom: 3rem;
@@ -13,13 +19,29 @@
   &__content {
     max-width: 33.375rem;
     margin: 3.9rem 0 0 9.3rem;
+
+    @include respond(tab-port) {
+      max-width: 100%;
+      margin: 0;
+    }
   }
 
   &__image {
     position: relative;
+
+    @include respond(tab-land) {
+      width: 50%;
+    }
+
+    @include respond(tab-port) {
+      display: none;
+    }
   }
 
   &__shape {
+    @include respond(tab-land) {
+      display: none;
+    }
   }
 
   &__img {
@@ -29,6 +51,12 @@
     width: 122%;
     height: 122%;
     z-index: 2;
+
+    @include respond(tab-land) {
+      position: static;
+      width: 100%;
+      height: 100%;
+    }
   }
 
   h3 {
@@ -51,6 +79,7 @@
         width: 0.688rem;
         height: 0.688rem;
         margin-right: 1rem;
+        flex: none;
       }
 
       &:first-child::before {
@@ -80,9 +109,18 @@
       color: var(--color-black);
       font-size: 0.875rem;
     }
+
+    @include respond(phone) {
+      flex-direction: column;
+      align-items: flex-start;
+    }
   }
 
   &__btn {
     margin-right: 0.9rem;
+
+    @include respond(phone) {
+      margin: 0 0 1rem 0;
+    }
   }
 }

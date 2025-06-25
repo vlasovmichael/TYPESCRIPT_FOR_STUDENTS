@@ -14,7 +14,7 @@ export default function Footer() {
   return (
     <footer className={styles.Footer}>
       <div className={classNames(styles.Footer__top)}>
-        <div className="container mx-auto flex">
+        <div className={classNames(styles.Footer__main, 'custom-container')}>
           <div className={styles.Footer__info}>
             <Link
               href={`/${locale}`}
@@ -51,7 +51,7 @@ export default function Footer() {
             )}
           >
             {footerData.map((column) => (
-              <div key={column.id}>
+              <div key={column.id} className={styles.Footer__column}>
                 <div
                   className={classNames(styles.Footer__subtitle, 'subtitle')}
                 >
@@ -75,9 +75,11 @@ export default function Footer() {
         </div>
       </div>
       <div className={classNames(styles.Footer__bottom, 'py-4')}>
-        <div className="container mx-auto px-5 flex items-center justify-between">
+        <div
+          className={classNames(styles.Footer__container, 'custom-container')}
+        >
           <span>©Webecy - {t('footerBottomDev')}</span>
-          <ul className="flex">
+          <ul className={styles.Footer__list}>
             {footerSocials.map(({ href, icon: Icon, label }) => (
               <li key={label} className="ml-5">
                 <a

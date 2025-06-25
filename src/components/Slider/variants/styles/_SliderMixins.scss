@@ -1,3 +1,5 @@
+@use '../../../../styles/mixins' as *;
+
 @mixin btn-success {
   position: absolute;
   bottom: 1rem;
@@ -11,6 +13,11 @@
   &:hover {
     background-color: var(--color-success-dark);
   }
+
+  @include respond(phone) {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
 }
 
 @mixin icons {
@@ -22,6 +29,11 @@
   transform: translateY(0.8rem);
   display: flex;
   transition: all 0.2s ease;
+
+  @include respond(phone) {
+    transform: translateY(0);
+    opacity: 1;
+  }
 
   button {
     width: 2rem;

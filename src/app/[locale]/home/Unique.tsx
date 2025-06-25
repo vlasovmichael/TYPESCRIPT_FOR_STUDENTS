@@ -37,9 +37,7 @@ export const Unique = () => {
 
   return (
     <section className={styles.Unique}>
-      <div
-        className={classNames(styles.Unique__container, 'container mx-auto')}
-      >
+      <div className={classNames(styles.Unique__container, 'custom-container')}>
         <div className={styles.Unique__image}>
           <UniqueShape className={styles.Unique__shape} />
           <Image

@@ -57,8 +57,8 @@ export default function ClientProductsPage() {
   if (error) return <p>Something went wrong</p>;
 
   return (
-    <section className={styles.ProductsMain}>
-      <div className="container mx-auto">
+    <main className={styles.ProductsMain}>
+      <div className="custom-container">
         <h2 className="text-center text-3xl mb-8">{t('Products')}</h2>
         <div className={styles.Products__settings}>
           <CustomSelect />
@@ -100,6 +100,6 @@ export default function ClientProductsPage() {
           )}
         </div>
       </div>
-    </section>
+    </main>
   );
 }

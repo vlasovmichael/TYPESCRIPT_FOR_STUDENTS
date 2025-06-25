@@ -7,7 +7,7 @@ import classNames from 'classnames';
 import styles from './styles/SliderCategoryOnly.module.scss';
 
 const SliderCategoryOnly = ({ product }: { product: Product }) => {
-  const { locale, t } = useLocaleAndTranslations();
+  const { locale, t } = useLocaleAndTranslations('categories');
 
   return (
     <div className={styles['Slider--CategoryOnly__item']}>
@@ -21,13 +21,13 @@ const SliderCategoryOnly = ({ product }: { product: Product }) => {
         />
         <Link
           className={classNames(styles['Slider--CategoryOnly__link'], 'btn')}
-          href={`/${locale}/products?category=${encodeURIComponent(product.category.toLowerCase())}`}
+          href={`/${locale}/products?category=${product.category}`}
         >
           {t('ViewCategory')}
         </Link>
       </div>
       <span className={styles['Slider--CategoryOnly__category']}>
-        {product.category}
+        {t(product.category)}
       </span>
     </div>
   );

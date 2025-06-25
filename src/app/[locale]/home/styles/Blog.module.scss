@@ -1,8 +1,23 @@
+@use '../../../../styles/mixins' as *;
+
 .Blog {
   padding: 3rem 0;
 
+  @include respond(phone) {
+    padding: 1rem 0;
+  }
+
   &__list {
     display: flex;
-    margin: 4.4rem -1rem 0;
+    margin: 4.4rem -0.5rem 0;
+
+    @include respond(tab-port) {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    @include respond(phone) {
+      margin-top: 2rem;
+    }
   }
 }

@@ -25,7 +25,7 @@ export const TopCategories = () => {
 
   return (
     <section className={styles.TopCategories}>
-      <div className="container mx-auto">
+      <div className="custom-container">
         <h2 className="text-center">{t('TopCategories')}</h2>
         <SliderWithPagination
           items={productsToRender}

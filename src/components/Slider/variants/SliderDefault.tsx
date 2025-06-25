@@ -14,7 +14,7 @@ import classNames from 'classnames';
 import styles from './styles/SliderDefault.module.scss';
 
 const SliderDefault = ({ product }: { product: Product }) => {
-  const { locale, t } = useLocaleAndTranslations();
+  const { locale, t } = useLocaleAndTranslations('categories');
   const { id, name, price, imageSet } = product;
 
   const dispatch = useDispatch();
@@ -66,7 +66,7 @@ const SliderDefault = ({ product }: { product: Product }) => {
         </div>
         <div className={styles['Slider--default__content']}>
           <span className={styles['Slider--default__category']}>
-            {product.category}
+            {t(product.category)}
           </span>
           <span className={styles['Slider--default__code']}>
             Code - {product.code}

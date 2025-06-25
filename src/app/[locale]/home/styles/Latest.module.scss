@@ -1,3 +1,29 @@
+@use '../../../../styles/mixins' as *;
+
 .Latest {
-  padding: 0 0 5rem;
+  padding: 9.5rem 0 5rem;
+
+  @include respond(phone) {
+    padding-bottom: 2rem;
+  }
+
+  h2 {
+    margin-bottom: 1.2rem;
+  }
+
+  :global(.Tabs__header) {
+    margin-bottom: 4rem;
+
+    @include respond(phone) {
+      margin: 0 0 1rem;
+    }
+  }
+
+  :global(.Tabs__header button:not(:last-child)) {
+    margin-right: 4.5rem;
+
+    @include respond(phone) {
+      margin: 0 0 1rem;
+    }
+  }
 }

@@ -1,7 +1,22 @@
+@use '../../../../styles/mixins' as *;
+
 .Hero {
   background-color: var(--color-grey-2);
   height: calc(100vh - 7.5rem);
   position: relative;
+
+  @media only screen and (max-width: 85.375em) {
+    height: auto;
+    padding: 4rem 0 6rem;
+  }
+
+  &__container {
+    padding: 0 8rem;
+
+    @include respond(tab-port) {
+      padding: 0 0.938rem;
+    }
+  }
 
   > div {
     height: 100%;
@@ -29,10 +44,56 @@
 
   &__Slider {
     max-width: 44.125rem;
+    max-height: 43.25rem;
     position: absolute;
     top: 50%;
-    right: -15%;
+    right: -6%;
     transform: translateY(-50%);
+
+    img {
+      height: 100%;
+    }
+
+    @media only screen and (max-width: 85.375em) {
+      position: static;
+      transform: translateY(0);
+      margin-top: 2rem;
+    }
+
+    @include respond(tab-port) {
+      max-width: 100%;
+      max-height: 100%;
+    }
+  }
+
+  &__lamp {
+    position: absolute;
+    top: 0;
+    left: -14rem;
+
+    @media only screen and (max-width: 85.375em) {
+      display: none;
+    }
+  }
+
+  &__discount {
+    position: absolute;
+    top: -2rem;
+    right: -2rem;
+
+    h3 {
+      color: var(--color-white);
+      max-width: 4.5rem;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      margin-bottom: 0;
+    }
+
+    @include respond(phone-small) {
+      display: none;
+    }
   }
 
   :global(.slick-slider) {
@@ -41,7 +102,13 @@
 
   :global(.slick-dots) {
     text-align: left;
-    left: -10%;
+    left: -5rem;
+    bottom: -3rem;
+
+    @media only screen and (max-width: 85.375em) {
+      text-align: center;
+      left: 0;
+    }
   }
 
   :global(.slick-dots li button:before) {

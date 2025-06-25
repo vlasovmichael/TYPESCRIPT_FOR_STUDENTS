@@ -1,15 +1,27 @@
 @use '../../../../styles/tabs.css';
+@use '../../../../styles/mixins' as *;
 
 .ProductItem {
   &__sliders {
     display: flex;
     justify-content: space-between;
     margin-top: 6rem;
+
+    @include respond(tab-land) {
+      flex-direction: column;
+      justify-content: center;
+      margin-top: 2rem;
+    }
   }
 
   &__main {
     max-width: 25.813rem;
     margin-top: 2.7rem;
+
+    @include respond(tab-land) {
+      max-width: 100%;
+      text-align: center;
+    }
   }
 
   &__title {
@@ -22,12 +34,22 @@
     svg {
       margin-right: 0.6rem;
     }
+
+    > div {
+      @include respond(tab-land) {
+        justify-content: center;
+      }
+    }
   }
 
   &__prices {
     display: flex;
     align-items: center;
     margin-bottom: 1.5rem;
+
+    @include respond(tab-land) {
+      justify-content: center;
+    }
   }
 
   &__price {
@@ -53,9 +75,19 @@
   background-color: var(--color-grey-1);
   padding: 6rem 0;
 
+  @include respond(phone) {
+    margin: 3rem 0;
+    padding: 3rem 0;
+  }
+
   :global(.Tabs__header) {
     margin-bottom: 3.2rem;
     justify-content: flex-start;
+
+    @include respond(phone) {
+      flex-direction: column;
+      align-items: flex-start;
+    }
   }
 
   :global(.Tabs__header button) {
@@ -66,6 +98,10 @@
 
   :global(.Tabs__header button:not(:last-child)) {
     margin-right: 4.5rem;
+
+    @include respond(phone) {
+      margin: 0 0 1rem;
+    }
   }
 
   :global(.Tabs__header button.is-active) {

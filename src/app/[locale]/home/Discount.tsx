@@ -11,7 +11,7 @@ export const Discount = () => {
 
   return (
     <section className={styles.Discount}>
-      <div className="container mx-auto">
+      <div className="custom-container">
         <h2 className="text-center">{t('DiscountTitle')}</h2>
         <Tabs tabs={getDiscountData} />
       </div>

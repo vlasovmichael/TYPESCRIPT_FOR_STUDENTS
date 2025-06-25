@@ -10,7 +10,7 @@ export const Blog = () => {
 
   return (
     <section className={styles.Blog}>
-      <div className="container mx-auto">
+      <div className="custom-container">
         <h2 className="text-center">{t('blogTitle')}</h2>
 
         <ul className={styles.Blog__list}>

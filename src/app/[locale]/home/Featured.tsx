@@ -12,7 +12,7 @@ const AMOUNT_OF_SLIDES = 16;
 
 export const Featured = () => {
   const { products, loading } = useProducts();
-  const t = useTranslations();
+  const t = useTranslations('categories');
 
   const categories = [
     CATEGORIES_ENUM.LAPTOPS,
@@ -25,10 +25,8 @@ export const Featured = () => {
 
   return (
     <section className={styles.Featured}>
-      <div className="container mx-auto">
-        <h2 className="text-h2 text-grey-3 font-bold text-center mb-8">
-          {t('featuredProducts')}
-        </h2>
+      <div className="custom-container">
+        <h2 className="text-center">{t('featuredProducts')}</h2>
 
         <SliderWithPagination
           items={productsToRender}

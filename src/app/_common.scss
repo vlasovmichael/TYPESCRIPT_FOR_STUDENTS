@@ -1,3 +1,13 @@
+main {
+  flex: 1 0 auto;
+}
+
+.custom-container {
+  max-width: 83.75rem;
+  margin: 0 auto;
+  padding: 0 0.938rem;
+}
+
 .btn {
   display: inline-block;
   padding: 0.875rem 2.56rem;
@@ -15,11 +25,11 @@
   }
 
   &:active {
-    background-color: #004085;
+    background-color: var(--color-primary-light);
   }
 
-  &.disabled {
-    background-color: #6c757d;
+  &[disabled] {
+    background-color: var(--color-grey-3);
     cursor: not-allowed;
   }
 }

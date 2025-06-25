@@ -1,4 +1,3 @@
-// Filters.tsx
 import React from 'react';
 import { useTranslations } from 'next-intl';
 import getPriceRanges, { PriceOption } from './getPriceRanges';
@@ -25,7 +24,7 @@ export const Filters: React.FC = () => {
     error,
   } = useProductData<FiltersType>((data) => data.filters);
 
-  const t = useTranslations();
+  const t = useTranslations('filterCategories');
   const dispatch = useAppDispatch();
   const selectedFilters = useAppSelector((state) => state.filters);
 
@@ -79,7 +78,7 @@ export const Filters: React.FC = () => {
       {/* Rating filter */}
       <div className={styles.Group}>
         <div className={classNames(styles.Group__subtitle, 'subtitle')}>
-          {filters.rating.label}
+          {t(filters.rating.label)}
         </div>
         {filters.rating.values
           .slice()
@@ -122,7 +121,7 @@ export const Filters: React.FC = () => {
       {hasPriceData ? (
         <div className={styles.Group}>
           <div className={classNames(styles.Group__subtitle, 'subtitle')}>
-            {filters.price.label}
+            {t(filters.price.label)}
           </div>
           {PRICE_OPTIONS.map((option) => {
             const [optMin, optMax] = option.value;

@@ -28,10 +28,8 @@ const initialState: FiltersState = {
   size: [],
 };
 
-// All keys except 'price'
 export type ToggleableKeys = Exclude<keyof FiltersState, 'price'>;
 
-// Derive the literal union of keys whose value type is string[]
 type StringArrayKeys = Extract<
   {
     [K in keyof FiltersState]: FiltersState[K] extends string[] ? K : never;
@@ -39,7 +37,6 @@ type StringArrayKeys = Extract<
   string
 >;
 
-// Derive the literal union of keys whose value type is number[]
 type NumberArrayKeys = Extract<
   {
     [K in keyof FiltersState]: FiltersState[K] extends number[] ? K : never;
@@ -47,15 +44,12 @@ type NumberArrayKeys = Extract<
   string
 >;
 
-// Type guard: at compile-time, TS will know key is StringArrayKeys in this branch
 function isStringArrayKey(key: ToggleableKeys): key is StringArrayKeys {
-  // List all string-array keys:
   return ['brand', 'category', 'discount', 'color', 'size'].includes(
     key as string,
   );
 }
 
-// Type guard: key is NumberArrayKeys (i.e., 'rating')
 function isNumberArrayKey(key: ToggleableKeys): key is NumberArrayKeys {
   return key === 'rating';
 }
@@ -71,13 +65,13 @@ const filtersSlice = createSlice({
       const { key, value } = action.payload;
 
       if (isStringArrayKey(key)) {
-        const current = state[key]; // string[]
+        const current = state[key];
         const strValue = String(value);
         state[key] = current.includes(strValue)
           ? current.filter((v) => v !== strValue)
           : [...current, strValue];
       } else if (isNumberArrayKey(key)) {
-        const current = state[key]; // number[]
+        const current = state[key];
         const numValue = Number(value);
         state[key] = current.includes(numValue)
           ? current.filter((v) => v !== numValue)

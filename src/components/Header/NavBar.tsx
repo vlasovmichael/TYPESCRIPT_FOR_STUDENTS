@@ -22,8 +22,8 @@ const NavBar = () => {
 
   return (
     <nav className={styles.NavBar}>
-      <div className="container mx-auto flex justify-between items-center">
-        <div className="space-x-4 flex items-center">
+      <div className={classNames(styles.NavBar__container, 'custom-container')}>
+        <div className={styles.NavBar__links}>
           <Link
             href={`/${locale}`}
             aria-label="Site logo"

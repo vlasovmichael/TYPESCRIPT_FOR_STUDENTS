@@ -26,7 +26,7 @@ export const Trending = () => {
 
   return (
     <section className={styles.Trending}>
-      <div className="container mx-auto">
+      <div className="custom-container">
         <h2 className="text-center">{t('TrendingProducts')}</h2>
 
         <SliderWithPagination

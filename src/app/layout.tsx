@@ -1,8 +1,8 @@
 // app/layout.tsx
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
 import 'react-photo-view/dist/react-photo-view.css';
 import '@/styles/tabs.css';
-import '@/styles/Button/_Button.scss';
+import './_common.scss';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -29,14 +29,12 @@ const lato = Lato({
   variable: '--font-lato',
 });
 
+export const fontClasses = `${josefinSans.variable} ${lato.variable}`;
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  return (
-    <html lang="en" className={`${josefinSans.variable} ${lato.variable}`}>
-      <body>{children}</body>
-    </html>
-  );
+  return children;
 }

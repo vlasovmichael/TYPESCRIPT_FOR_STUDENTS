@@ -1,8 +1,22 @@
+@use '../../styles/mixins' as *;
+
 .Footer {
+  &__main {
+    display: flex;
+
+    @include respond(tab-port) {
+      flex-direction: column;
+    }
+  }
+
   &__top {
     background-color: var(--color-grey-1);
     color: var(--color-grey-3);
     padding: 6rem 0 8.7rem;
+
+    @include respond(tab-port) {
+      padding: 3rem 0;
+    }
 
     ul {
       li {
@@ -53,13 +67,54 @@
 
   &__info {
     max-width: 19rem;
+
+    @include respond(tab-port) {
+      margin: 0 auto 4rem;
+    }
   }
 
   &__content {
     margin-left: 9rem;
+
+    @include respond(tab-land) {
+      margin-left: 4rem;
+    }
+
+    @include respond(tab-port) {
+      margin-left: 0;
+    }
+
+    @include respond(phone) {
+      flex-direction: column;
+      margin: 0 auto;
+    }
+  }
+
+  &__column:not(:last-child) {
+    @include respond(phone) {
+      margin-bottom: 2rem;
+    }
   }
 
   &__subtitle {
     margin-bottom: 1.7rem;
+  }
+
+  &__list {
+    display: flex;
+
+    @include respond(phone) {
+      margin-top: 1rem;
+    }
+  }
+
+  &__container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    @include respond(phone) {
+      flex-direction: column;
+    }
   }
 }

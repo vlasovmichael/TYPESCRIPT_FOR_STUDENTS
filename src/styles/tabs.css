@@ -2,6 +2,12 @@
   display: flex;
   justify-content: center;
   margin-bottom: 6rem;
+
+  @media only screen and (max-width: 47.9375em) {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 2.5rem;
+  }
 }
 
 .Tabs__header button {
@@ -9,6 +15,10 @@
   color: var(--color-black);
   cursor: pointer;
   transition: all 0.2s ease;
+
+  @media only screen and (max-width: 47.9375em) {
+    margin-bottom: 0.5rem;
+  }
 }
 
 .Tabs__header button:hover {
@@ -34,12 +44,20 @@
 
 .Tabs__main {
   max-width: 40rem;
+
+  @media only screen and (max-width: 64em) {
+    max-width: 100%;
+  }
 }
 
 .Tabs__image {
   width: 28rem;
   height: 31.125rem;
   position: relative;
+
+  @media only screen and (max-width: 64em) {
+    display: none;
+  }
 }
 
 .Tabs__image:before {
@@ -83,6 +101,10 @@
   width: 50%;
   margin-bottom: 1rem;
   color: var(--color-grey-3);
+
+  @media only screen and (max-width: 47.9375em) {
+    width: 100%;
+  }
 }
 
 .Tabs__main ul svg {

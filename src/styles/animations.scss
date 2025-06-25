@@ -1,5 +1,0 @@
-@for $i from 0 through 5 {
-  .delay-#{$i}::after {
-    animation-delay: #{0.1 * $i}s;
-  }
-}

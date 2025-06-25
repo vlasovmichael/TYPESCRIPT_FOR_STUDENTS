@@ -7,7 +7,7 @@ import classNames from 'classnames';
 export const ProductIdSkeleton = () => {
   return (
     <div className={styles.ProductItem}>
-      <div className="container mx-auto">
+      <div className="custom-container">
         <div className={styles.ProductItem__sliders}>
           <SkeletonComponent className="bg-gray-300 w-full rounded wipe" />
           <SkeletonComponent className="bg-gray-300 w-full rounded wipe" />

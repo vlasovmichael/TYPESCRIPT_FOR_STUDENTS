@@ -8,6 +8,7 @@ import { SliderWithPaginationProps } from '@/types/SliderTypes';
 import getComponentByVariant from './variants/SliderVariants';
 import { SLIDER_VARIANT_ENUM } from '@/types/SliderTypes';
 import { Product } from '@/types/SliderTypes';
+import { getResponsiveSettings } from './getResponsiveSettings';
 import classNames from 'classnames';
 import '@/styles/slick.scss';
 import '@/styles/slick-utils.scss';
@@ -47,7 +48,12 @@ export const SliderItem = ({
 
   if (!useSlider) {
     return (
-      <div className={classNames(styles[`Slider--${actualVariant}`])}>
+      <div
+        className={classNames(
+          styles[`Slider--${actualVariant}`],
+          styles['slider-destroyed'],
+        )}
+      >
         {items.map((product, idx) => (
           <div key={product.id || `product-${idx}`}>
             {getComponentByVariant(actualVariant, product, 0)}
@@ -80,6 +86,7 @@ export const SliderItem = ({
     slidesToScroll: slidesPerView,
     arrows: false,
     asNavFor: nav2 ?? undefined,
+    responsive: getResponsiveSettings(slidesPerView),
   };
 
   const thumbSettings = {
